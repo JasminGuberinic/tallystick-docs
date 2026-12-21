@@ -16,6 +16,8 @@ how sure it is, and what is left over.
   credit columns, totals lines, tables inside PDFs.
 - About 100,000 rows in 2.5 seconds.
 
+[![PyPI](https://img.shields.io/pypi/v/tallystick)](https://pypi.org/project/tallystick/) [![Python](https://img.shields.io/pypi/pyversions/tallystick)](https://pypi.org/project/tallystick/)
+
 ```bash
 pip install tallystick              # pandas, xlsx, csv
 pip install "tallystick[pdf,polars]"
@@ -62,6 +64,15 @@ for link in result.links:
 print(result.unmatched_left)            # leftover rows, each with its reason
 ts.to_excel(result, "review.xlsx")      # summary, links, review queue, every row
 ```
+
+## Use cases
+
+| | walkthrough | notebook |
+|---|---|---|
+| Bank statement vs ledger | [read](https://jasminguberinic.github.io/tallystick-docs/use-cases/bank-reconciliation/) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JasminGuberinic/tallystick-docs/blob/main/notebooks/bank_reconciliation.ipynb) |
+| Payments to invoices (split, combined) | [read](https://jasminguberinic.github.io/tallystick-docs/use-cases/invoice-payment-matching/) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JasminGuberinic/tallystick-docs/blob/main/notebooks/invoice_payments.ipynb) |
+| Data migration check | [read](https://jasminguberinic.github.io/tallystick-docs/use-cases/data-migration-validation/) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JasminGuberinic/tallystick-docs/blob/main/notebooks/migration_check.ipynb) |
+| Compared with pandas merge, Splink, recordlinkage, datacompy | [read](https://jasminguberinic.github.io/tallystick-docs/use-cases/alternatives/) | |
 
 ## Examples
 

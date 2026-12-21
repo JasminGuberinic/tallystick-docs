@@ -307,6 +307,228 @@ See [Results and exports](reference/result.md) for every member and export.
 
 
 
+<!-- source: https://jasminguberinic.github.io/tallystick-docs/use-cases/bank-reconciliation/ -->
+
+# Bank reconciliation in Python: match a bank statement to the ledger
+
+Reconciling a bank statement against a ledger by hand, or with `pandas.merge`,
+breaks on the cases that matter: references written differently on each side,
+one transfer that pays several invoices, a payment split in two, a bank fee
+nobody booked. tallystick matches the two tables and gives every link and
+every leftover row a **reason**.
+
+```bash
+pip install tallystick
+```
+
+```python
+import pandas as pd
+import tallystick as ts
+
+ledger = pd.DataFrame({
+    "reference": ["INV-2025-0041", "INV-2025-0042", "INV-2025-0043", "INV-2025-0044", "INV-2025-0045"],
+    "amount": [120.00, 980.50, 300.00, 45.90, 1200.00],
+    "date": pd.to_datetime(["2025-01-03", "2025-01-05", "2025-01-06", "2025-01-06", "2025-01-08"]),
+})
+bank = pd.DataFrame({
+    "reference": ["INV-2025-0041", "inv 2025/42", "2025-0043 and 2025-0044", "INV-2025-0045 part 1", "card fee"],
+    "amount": [120.00, 980.50, 345.90, 700.00, 4.50],
+    "date": pd.to_datetime(["2025-01-04", "2025-01-09", "2025-01-10", "2025-01-11", "2025-01-12"]),
+})
+
+spec = ts.Spec(
+    [ts.Key("reference", also=[ts.digits_only(min_len=4)]), ts.Date("date", window=10)],
+    measure=ts.Measure("amount", tolerance=0.01),
+)
+result = ts.Plan.default(spec).run(ledger, bank)
+
+for link in result.links:
+    print(link.kind, link.left, "->", link.right, "|", link.reason)
+print(result.unmatched_right[["reference", "amount", "unmatched_reason"]])
+```
+
+```
+one_to_one (0,) -> (0,) | identical reference and agreeing measure
+one_to_one (1,) -> (1,) | reference similarity 90 >= 90 (token_sort) and agreeing measure
+group (2, 3) -> (2,) | all related rows balance (shared reference parts: 2025-43, 2025-44, 20250043); totals 345.90 vs 345.90
+```
+
+What happened:
+
+- `INV-2025-0042` and `inv 2025/42` are linked: the reference is read as the same one.
+- One transfer of 345.90 settles **two** invoices (300.00 + 45.90): a balanced group.
+- The partial payment of 700.00 against a 1,200.00 invoice and the card fee stay
+  **unmatched**, each with the reason, instead of being forced onto something.
+
+Totals bridge to the cent with `result.summary()`, and `ts.to_excel(result, "review.xlsx")`
+writes a workbook with the links, the review queue and every row.
+
+**Bank exports are messy files?** `ts.io` reads workbooks with title blocks,
+separate debit/credit columns, decimal commas and totals lines; see
+[Ledger vs bank statement from files](../guides/ledger-bank.md).
+
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JasminGuberinic/tallystick-docs/blob/main/notebooks/bank_reconciliation.ipynb)
+
+
+
+<!-- source: https://jasminguberinic.github.io/tallystick-docs/use-cases/invoice-payment-matching/ -->
+
+# Match payments to invoices in Python (split and combined payments)
+
+Customers pay several invoices with one transfer, pay one invoice in parts,
+and write the invoice number however they like. tallystick links payments to
+invoices so that the **amounts balance**, and says how sure each link is.
+
+```bash
+pip install tallystick
+```
+
+```python
+import pandas as pd
+import tallystick as ts
+
+invoices = pd.DataFrame({
+    "invoice": ["INV-101", "INV-102", "INV-103", "INV-104"],
+    "customer": ["Northwind", "Northwind", "Blue Harbour", "Alpine Garden"],
+    "amount": [400.00, 250.00, 1200.00, 89.99],
+    "date": pd.to_datetime(["2025-02-01", "2025-02-03", "2025-02-04", "2025-02-06"]),
+})
+payments = pd.DataFrame({
+    "memo": ["Northwind INV-101 INV-102", "Blue Harbour INV-103 part 1", "Blue Harbour INV-103 part 2", "Alpine"],
+    "amount": [650.00, 700.00, 500.00, 89.99],
+    "date": pd.to_datetime(["2025-02-10", "2025-02-12", "2025-02-20", "2025-02-07"]),
+})
+
+spec = ts.Spec(
+    [ts.Key("invoice", right="memo", also=[ts.digits_only(min_len=3)]), ts.Date("date", window=30, direction="forward")],
+    measure=ts.Measure("amount", tolerance=0.01),
+)
+result = ts.Plan.default(spec).run(invoices, payments)
+
+for link in result.links:
+    print(link.kind, link.left, "->", link.right, link.confidence, "|", link.reason)
+print(len(result.unmatched_left), "invoices open,", len(result.unmatched_right), "payments unexplained")
+```
+
+```
+group (0, 1) -> (0,) high | all related rows balance (shared reference parts: inv101, inv102); totals 650.00 vs 650.00
+group (2,) -> (1, 2) high | all related rows balance (shared reference parts: inv103); totals 1200.00 vs 1200.00
+one_to_one (3,) -> (3,) low | measure unique among open rows on both sides; other fields differ
+0 invoices open, 0 payments unexplained
+```
+
+- One payment of 650.00 covers `INV-101` and `INV-102` (**N-to-1**).
+- `INV-103` is paid in two parts, 700.00 + 500.00 (**1-to-N**).
+- The payment with the memo `Alpine` has no invoice number: it is linked on the
+  amount alone and marked **low** confidence, so it lands in the review queue
+  (`result.review`) instead of passing as certain.
+
+Partly paid invoices with the open remainder: see `Plan.partial` in
+[Plans and stages](../concepts/plans.md).
+
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JasminGuberinic/tallystick-docs/blob/main/notebooks/invoice_payments.ipynb)
+
+
+
+<!-- source: https://jasminguberinic.github.io/tallystick-docs/use-cases/data-migration-validation/ -->
+
+# Validate a data migration in Python: compare source and target tables
+
+After a migration you need to know which rows were lost, which appeared,
+which were copied twice, and which cells really changed, without reporting
+the formatting the migration changed on purpose (upper case names, codes,
+units) as differences. `ts.compare` is a table diff that does exactly that.
+
+```bash
+pip install tallystick
+```
+
+```python
+import pandas as pd
+import tallystick as ts
+
+source = pd.DataFrame({
+    "id": [1, 2, 3, 4],
+    "name": ["Anna Berg", "José Díaz", "Liam Ng", "Zoë Kraus"],
+    "balance": [100.00, 250.50, 0.00, 75.25],
+})
+target = pd.DataFrame({
+    "id": [1, 2, 2, 3, 5],
+    "name": ["ANNA BERG", "JOSÉ DÍAZ", "JOSÉ DÍAZ", "LIAM NG", "New Row"],
+    "balance": [100.00, 250.50, 250.50, 12.00, 10.00],
+})
+
+diff = ts.compare(source, target, key="id", normalise={"name": ["casefold"]})
+print(diff.summary)
+print(diff.missing)
+print(diff.extra)
+print(diff.duplicates_right)
+print(diff.changed)
+```
+
+```
+rows           left         4   right         5
+pairs          4
+missing        1 (left rows not in right)
+extra          1 (right rows not in left)
+duplicates     left 0   right 2
+changed        1 row(s), 1 cell(s)
+by column      name=0  balance=1
+```
+
+- Upper-cased names are **not** changes (`normalise={"name": ["casefold"]}`).
+- Row 4 was lost, row 5 appeared, row 2 was copied twice.
+- One real change: the balance of row 3, `0.0` → `12.0`, in `diff.changed`.
+
+Ids reformatted (`123` → `ACC-00000123`), amounts in cents, renamed columns
+and code mappings: see [Source vs migrated table](../guides/migration.md).
+
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JasminGuberinic/tallystick-docs/blob/main/notebooks/migration_check.ipynb)
+
+
+
+<!-- source: https://jasminguberinic.github.io/tallystick-docs/use-cases/alternatives/ -->
+
+# tallystick compared with pandas merge, recordlinkage, Splink and datacompy
+
+Pick the tool that fits the job. This page says where tallystick fits and
+where another tool is the better choice.
+
+| you need | good fit |
+|---|---|
+| join on an identical key | `pandas.merge` |
+| link people or companies across large datasets with no shared id, probabilistically | [Splink](https://github.com/moj-analytical-services/splink) |
+| build your own record-linkage pipeline from indexing, comparisons and a classifier | [Python Record Linkage Toolkit](https://github.com/J535D165/recordlinkage) |
+| diff two DataFrames that share a key, open source | [datacompy](https://github.com/capitalone/datacompy) |
+| reconcile two tables where amounts must add up (N-to-M groups, partial payments, reversals), with a reason for every link and leftover | **tallystick** |
+| diff a table and its migrated copy where formats changed on purpose | **tallystick** (`ts.compare`) |
+
+## What tallystick does differently
+
+- **Amounts must balance.** Several rows on one side can match one or several
+  rows on the other when their totals agree within a tolerance. Joins and
+  pair-scoring tools link pairs only.
+- **Every row is accounted for once.** A row is in exactly one link or in the
+  unmatched list, with the reason it stayed unmatched and the closest
+  candidates it missed.
+- **Uncertain links are flagged, not guessed.** Each link has a confidence
+  band; ambiguous ones go to a review queue with the reason.
+- **No training and no labels.** Matching is a cascade of explainable stages
+  (exact, normalised, fuzzy, groups, partial); results are deterministic.
+- **Messy files are readable as they come.** `ts.io` reads exports with title
+  blocks, local number and date formats and debit/credit columns.
+
+## Where another tool is better
+
+- **Probabilistic linkage of people at scale** (census, health records,
+  tens of millions of rows without a shared identifier): Splink is built for
+  that and is open source.
+- **You need open source.** tallystick is free to use, commercial use
+  included, but it is not open source. See the [licence FAQ](https://github.com/JasminGuberinic/tallystick-docs/blob/main/LICENSE-FAQ.md).
+- **A plain key join is enough.** `pandas.merge` needs no dependency.
+
+
+
 <!-- source: https://jasminguberinic.github.io/tallystick-docs/concepts/fields/ -->
 
 # Fields and comparators

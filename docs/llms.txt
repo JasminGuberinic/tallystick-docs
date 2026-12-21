@@ -9,6 +9,13 @@ Install: `pip install tallystick` (extras: `[pdf]`, `[xls]`, `[polars]`). Python
 - [tallystick](https://jasminguberinic.github.io/tallystick-docs/)
 - [Getting started](https://jasminguberinic.github.io/tallystick-docs/getting-started/)
 
+## Use cases
+
+- [Bank reconciliation in Python: match a bank statement to the ledger](https://jasminguberinic.github.io/tallystick-docs/use-cases/bank-reconciliation/)
+- [Match payments to invoices in Python (split and combined payments)](https://jasminguberinic.github.io/tallystick-docs/use-cases/invoice-payment-matching/)
+- [Validate a data migration in Python: compare source and target tables](https://jasminguberinic.github.io/tallystick-docs/use-cases/data-migration-validation/)
+- [tallystick compared with pandas merge, recordlinkage, Splink and datacompy](https://jasminguberinic.github.io/tallystick-docs/use-cases/alternatives/)
+
 ## Concepts
 
 - [Fields and comparators](https://jasminguberinic.github.io/tallystick-docs/concepts/fields/)
