@@ -19,9 +19,14 @@ on:
         description: "Upload the wheels to PyPI after all checks pass"
         type: boolean
         default: false
+      from_run:
+        description: "Publish the wheels of an earlier run (its id) instead of building again; skips build and tests"
+        type: string
+        default: ""
 
 permissions:
   contents: read
+  actions: read  # download wheels of an earlier run (from_run)
 
 concurrency:
   group: release
@@ -30,6 +35,7 @@ concurrency:
 jobs:
   wheels:
     name: ${{ matrix.package }} on ${{ matrix.os }}
+    if: ${{ inputs.from_run == '' }}
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -69,6 +75,7 @@ jobs:
   test:
     name: full test suite on the compiled wheels (${{ matrix.os }}, ${{ matrix.python }})
     needs: wheels
+    if: ${{ inputs.from_run == '' }}
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -114,7 +121,7 @@ jobs:
   # notchwork goes first because tallystick depends on it.
   publish-notchwork:
     name: upload notchwork to PyPI
-    if: ${{ inputs.publish && github.ref == 'refs/heads/main' }}
+    if: ${{ always() && inputs.publish && github.ref == 'refs/heads/main' && (inputs.from_run != '' || (needs.wheels.result == 'success' && needs.test.result == 'success')) }}
     needs: [wheels, test]
     runs-on: ubuntu-latest
     environment: pypi
@@ -126,13 +133,15 @@ jobs:
           pattern: wheels-notchwork-*
           merge-multiple: true
           path: dist
+          run-id: ${{ inputs.from_run || github.run_id }}
+          github-token: ${{ github.token }}
       - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
         with:
           packages-dir: dist
 
   publish-tallystick:
     name: upload tallystick to PyPI
-    if: ${{ inputs.publish && github.ref == 'refs/heads/main' }}
+    if: ${{ always() && needs.publish-notchwork.result == 'success' }}
     needs: [publish-notchwork]
     runs-on: ubuntu-latest
     environment: pypi-tallystick
@@ -144,6 +153,8 @@ jobs:
           pattern: wheels-tallystick-*
           merge-multiple: true
           path: dist
+          run-id: ${{ inputs.from_run || github.run_id }}
+          github-token: ${{ github.token }}
       - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
         with:
           packages-dir: dist
