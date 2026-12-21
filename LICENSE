@@ -1,0 +1,45 @@
+Copyright (c) 2026 Jasmin Guberinic. All rights reserved.
+
+tallystick and notchwork - Free Use Licence
+
+The packages "tallystick" and "notchwork" (the "Software") are free to use.
+They are not open source: they are published as compiled packages only, and
+the source code is not part of this licence.
+
+WHAT YOU MAY DO, free of charge:
+
+  1. Install the Software from the official package index and use it for
+     any purpose: personal, academic, commercial or in production.
+  2. Use it inside your own programs, scripts, notebooks, services and
+     products, including ones you sell or run for others.
+  3. Declare it as a dependency of your own software, so that your users
+     install it themselves from the official package index.
+  4. Keep, publish and sell what you produce with it (match results,
+     reports, exported files). Those are yours.
+
+WHAT YOU MAY NOT DO:
+
+  5. Decompile, disassemble or otherwise reverse engineer the Software, or
+     try to reconstruct its source code, except where the law of your
+     country expressly allows it despite this term.
+  6. Redistribute, sell, rent or sublicense the Software itself, or a
+     modified copy of it, other than as a dependency under term 3.
+  7. Remove or change this licence or the copyright notices.
+
+OTHER TERMS
+
+  8. The Software is licensed, not sold. All rights not expressly granted
+     here remain with the copyright holder.
+  9. This licence ends automatically if you break its terms; you must then
+     stop using the Software.
+ 10. Other arrangements (source access, bundling the Software inside a
+     product you distribute, support) are available by written agreement
+     with the copyright holder.
+
+NO WARRANTY
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR ITS USE.

@@ -1,0 +1,55 @@
+# tallystick
+
+> Explainable two-sided record matching for Python: reconcile two tables (bank vs ledger, invoices vs payments, source vs migrated table, orders vs shipments, CRM vs ERP) into 1:1 links, N-to-M groups whose amounts balance, partial matches and unmatched rows, each with a confidence and a reason. `pip install tallystick`; the engine alone without pandas is `pip install notchwork`. Free to use for any purpose, closed source.
+
+Install: `pip install tallystick` (extras: `[pdf]`, `[xls]`, `[polars]`). Python 3.11+, Linux, macOS, Windows.
+
+## Start
+
+- [tallystick](https://jasminguberinic.github.io/tallystick-docs/)
+- [Getting started](https://jasminguberinic.github.io/tallystick-docs/getting-started/)
+
+## Concepts
+
+- [Fields and comparators](https://jasminguberinic.github.io/tallystick-docs/concepts/fields/)
+- [Measure and balance](https://jasminguberinic.github.io/tallystick-docs/concepts/measure/)
+- [Plans and stages](https://jasminguberinic.github.io/tallystick-docs/concepts/plans/)
+- [Links, confidence and review](https://jasminguberinic.github.io/tallystick-docs/concepts/links/)
+- [Constraints and continuing a run](https://jasminguberinic.github.io/tallystick-docs/concepts/constraints/)
+- [Running a plan](https://jasminguberinic.github.io/tallystick-docs/concepts/runs/)
+- [Errors and warnings](https://jasminguberinic.github.io/tallystick-docs/concepts/errors/)
+
+## Guides
+
+- [Customers across two systems](https://jasminguberinic.github.io/tallystick-docs/guides/customers/)
+- [Source table vs migrated table](https://jasminguberinic.github.io/tallystick-docs/guides/migration/)
+- [Orders vs partial shipments](https://jasminguberinic.github.io/tallystick-docs/guides/orders-shipments/)
+- [Events vs records by time window](https://jasminguberinic.github.io/tallystick-docs/guides/events-records/)
+- [Ledger vs bank statement from messy files](https://jasminguberinic.github.io/tallystick-docs/guides/ledger-bank/)
+- [Why didn't this row match?](https://jasminguberinic.github.io/tallystick-docs/guides/why-no-match/)
+- [Tuning a plan](https://jasminguberinic.github.io/tallystick-docs/guides/tuning/)
+
+## Reference
+
+- [Recipes](https://jasminguberinic.github.io/tallystick-docs/reference/recipe/)
+- [Command line](https://jasminguberinic.github.io/tallystick-docs/reference/cli/)
+- [Reading files](https://jasminguberinic.github.io/tallystick-docs/reference/io/)
+- [Table comparison (API)](https://jasminguberinic.github.io/tallystick-docs/reference/compare/)
+- [Results and exports](https://jasminguberinic.github.io/tallystick-docs/reference/result/)
+- [Plan and running (API)](https://jasminguberinic.github.io/tallystick-docs/reference/plan/)
+- [Spec and fields (API)](https://jasminguberinic.github.io/tallystick-docs/reference/spec/)
+- [Derived columns (API)](https://jasminguberinic.github.io/tallystick-docs/reference/derive/)
+- [Normalisers (API)](https://jasminguberinic.github.io/tallystick-docs/reference/normalise/)
+- [Evaluating against known answers](https://jasminguberinic.github.io/tallystick-docs/reference/evaluate/)
+- [Extending](https://jasminguberinic.github.io/tallystick-docs/reference/extend/)
+- [Errors (API)](https://jasminguberinic.github.io/tallystick-docs/reference/errors/)
+
+## Optional
+
+- [FAQ](https://jasminguberinic.github.io/tallystick-docs/faq/)
+- [Troubleshooting](https://jasminguberinic.github.io/tallystick-docs/troubleshooting/)
+- [Security](https://jasminguberinic.github.io/tallystick-docs/security/)
+
+## Examples
+
+- [Runnable examples](https://github.com/JasminGuberinic/tallystick-docs/tree/main/examples)

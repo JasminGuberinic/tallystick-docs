@@ -1,0 +1,47 @@
+# A complete recipe for:  tallystick match LEFT RIGHT --recipe examples/recipe.yaml
+# Every section is optional; `tallystick recipe` prints the defaults.
+
+left:                         # how the left file is read (options of tallystick.io.load)
+  header_row: null            # 1-based; null = detect
+  decimal: null               # "." or ","; null = detect
+  by_role: [key, value, date] # keep only these role columns, renamed after their role
+right:
+  dayfirst: true              # text dates like 03.04.2025 are 3 April
+  roles:                      # say which column plays a role instead of guessing it
+    key: Reference
+    email: null               # never treat any column as an e-mail column
+  by_role: [key, value, date]
+
+keywords:                     # extra header words, applied to both files
+  extend:
+    key: [voucher id, booking ref]
+
+spec:                         # what is compared
+  fields:
+    - kind: key
+      column: key
+      normalise: [strip, casefold, alnum]
+      also:
+        - digits_only: {min_len: 4}
+      tokens: {split: "[;,|\\s]+", min_len: 4, max_rows: 50}
+    - kind: date
+      column: date
+      window: 10              # days; text such as "36h" also works
+  measure:
+    column: value
+    tolerance: 0.01
+
+plan:                         # stages, most certain first
+  - exact
+  - normalised
+  - fuzzy: {min_score: 90}
+  - groups: {max_group: 12, window: 60}
+  - reversals
+  - partial: {covered_side: right, max_rows: 4}
+  - assign: {unmatched_cost: 150}
+  - fallback
+
+run:
+  partition_by: month
+  workers: 4
+  time_budget: 300

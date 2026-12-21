@@ -1,0 +1,4697 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Explainable two-sided record matching.">
+      
+      
+      
+        <link rel="canonical" href="https://jasminguberinic.github.io/tallystick-docs/reference/extend/">
+      
+      
+        <link rel="prev" href="../evaluate/">
+      
+      
+        <link rel="next" href="../spec/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Extending - tallystick</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#extending" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="tallystick" class="md-header__button md-logo" aria-label="tallystick" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            tallystick
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Extending
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/JasminGuberinic/tallystick-docs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    tallystick-docs
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="tallystick" class="md-nav__button md-logo" aria-label="tallystick" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    tallystick
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/JasminGuberinic/tallystick-docs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    tallystick-docs
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/fields/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fields and comparators
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/measure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measure and balance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/plans/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plans and stages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/links/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Links, confidence and review
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/constraints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Constraints and continuing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/runs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running a plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Errors and warnings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/customers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Customers across two systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Source vs migrated table
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/orders-shipments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Orders vs partial shipments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/events-records/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events vs records by time window
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/ledger-bank/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ledger vs bank statement from files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/why-no-match/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Why didn't this row match?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/tuning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tuning a plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../recipe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recipes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command line
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../io/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reading files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../result/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results and exports
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../evaluate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evaluation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Extending
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Extending
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#normalisers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Normalisers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comparators" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparators
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stages
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stages-as-data-from_dict-and-from_params" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stages as data: from_dict and from_params
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#plugins-through-entry-points" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plugins through entry points
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tallystick.extend.Comparator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparator
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Comparator">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Comparator.prepare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        prepare
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Comparator.distance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        distance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Comparator.passes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        passes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Comparator.to_dict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        to_dict
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tallystick.extend.Stage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Stage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Stage.link_rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        link_rules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Stage.validate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        validate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Stage.run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        run
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Stage.params" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        params
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Stage.to_dict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        to_dict
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Stage.options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        options
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Stage.from_params" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        from_params
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Stage.from_dict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        from_dict
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tallystick.extend.Context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Context">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Context.spec" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        spec
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Context.links" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        links
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Context.deadline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        deadline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Context.n" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        n
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Context.labels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        labels
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Context.order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        order
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Context.values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        values
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Context.measure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        measure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Context.tokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tokens
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Context.candidates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        candidates
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Context.distances" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        distances
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Context.allowed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        allowed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Context.link_allowed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        link_allowed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Context.forbidden" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        forbidden
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Context.progress" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        progress
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tallystick.extend.StageOutput" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        StageOutput
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="StageOutput">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.StageOutput.note" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        note
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tallystick.extend.Proposal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Proposal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tallystick.extend.LinkRules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LinkRules
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tallystick.extend.check_comparator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        check_comparator
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tallystick.extend.check_stage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        check_stage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tallystick.extend.register_comparator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        register_comparator
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tallystick.extend.register_stage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        register_stage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tallystick.extend.register_normaliser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        register_normaliser
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../spec/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API: spec and fields
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../derive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API: derived columns
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../normalise/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API: normalisers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API: plan and running
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compare/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API: table comparison
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API: errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#normalisers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Normalisers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comparators" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparators
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stages
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stages-as-data-from_dict-and-from_params" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stages as data: from_dict and from_params
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#plugins-through-entry-points" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plugins through entry points
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tallystick.extend.Comparator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparator
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Comparator">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Comparator.prepare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        prepare
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Comparator.distance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        distance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Comparator.passes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        passes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Comparator.to_dict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        to_dict
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tallystick.extend.Stage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Stage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Stage.link_rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        link_rules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Stage.validate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        validate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Stage.run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        run
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Stage.params" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        params
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Stage.to_dict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        to_dict
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Stage.options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        options
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Stage.from_params" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        from_params
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Stage.from_dict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        from_dict
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tallystick.extend.Context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Context">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Context.spec" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        spec
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Context.links" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        links
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Context.deadline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        deadline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Context.n" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        n
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Context.labels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        labels
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Context.order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        order
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Context.values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        values
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Context.measure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        measure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Context.tokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tokens
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Context.candidates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        candidates
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Context.distances" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        distances
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Context.allowed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        allowed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Context.link_allowed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        link_allowed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Context.forbidden" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        forbidden
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.Context.progress" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        progress
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tallystick.extend.StageOutput" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        StageOutput
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="StageOutput">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tallystick.extend.StageOutput.note" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        note
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tallystick.extend.Proposal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Proposal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tallystick.extend.LinkRules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LinkRules
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tallystick.extend.check_comparator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        check_comparator
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tallystick.extend.check_stage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        check_stage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tallystick.extend.register_comparator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        register_comparator
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tallystick.extend.register_stage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        register_stage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tallystick.extend.register_normaliser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        register_normaliser
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="extending">Extending<a class="headerlink" href="#extending" title="Permanent link">&para;</a></h1>
+<div class="admonition warning">
+<p class="admonition-title">Provisional</p>
+<p><code>tallystick.extend</code> may change in a minor release; every change is listed
+in the changelog.</p>
+</div>
+<p>Three things can be added: <strong>normalisers</strong> (how text is cleaned), <strong>comparators</strong>
+(how a field compares two values) and <strong>stages</strong> (a way of finding links). The
+built-in field kinds and stages use the same interfaces.</p>
+<h2 id="normalisers">Normalisers<a class="headerlink" href="#normalisers" title="Permanent link">&para;</a></h2>
+<p>A normaliser is a name and a function from one text value to text. It runs
+once per distinct value. Returning <code>""</code> or <code>None</code> makes the value missing.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tallystick</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ts</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">strip_suffix</span><span class="p">(</span><span class="n">suffix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"-OLD"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ts</span><span class="o">.</span><span class="n">Normaliser</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">ts</span><span class="o">.</span><span class="n">Normaliser</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"strip_suffix(</span><span class="si">{</span><span class="n">suffix</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span>
+        <span class="k">lambda</span> <span class="n">text</span><span class="p">:</span> <span class="n">text</span><span class="o">.</span><span class="n">removesuffix</span><span class="p">(</span><span class="n">suffix</span><span class="p">),</span>
+        <span class="n">factory</span><span class="o">=</span><span class="s2">"strip_suffix"</span><span class="p">,</span>
+        <span class="n">params</span><span class="o">=</span><span class="p">((</span><span class="s2">"suffix"</span><span class="p">,</span> <span class="n">suffix</span><span class="p">),),</span>
+    <span class="p">)</span>
+
+<span class="n">ts</span><span class="o">.</span><span class="n">register_normaliser</span><span class="p">(</span><span class="s2">"strip_suffix"</span><span class="p">,</span> <span class="n">strip_suffix</span><span class="p">)</span>       <span class="c1"># usable by name in recipes</span>
+
+<span class="n">key</span> <span class="o">=</span> <span class="n">ts</span><span class="o">.</span><span class="n">Key</span><span class="p">(</span><span class="s2">"ref"</span><span class="p">,</span> <span class="n">normalise</span><span class="o">=</span><span class="p">[</span><span class="s2">"strip"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"strip_suffix"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"suffix"</span><span class="p">:</span> <span class="s2">"-OLD"</span><span class="p">}},</span> <span class="s2">"casefold"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">([</span><span class="n">n</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">key</span><span class="o">.</span><span class="n">normalise</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ts</span><span class="o">.</span><span class="n">Field</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">key</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span> <span class="o">==</span> <span class="n">key</span><span class="p">)</span>
+
+<span class="n">left</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"ref"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"A-17-OLD"</span><span class="p">,</span> <span class="s2">"B-2"</span><span class="p">]})</span>
+<span class="n">right</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"ref"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"a-17"</span><span class="p">,</span> <span class="s2">"b-2"</span><span class="p">]})</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">ts</span><span class="o">.</span><span class="n">Plan</span><span class="p">(</span><span class="n">ts</span><span class="o">.</span><span class="n">Spec</span><span class="p">([</span><span class="n">key</span><span class="p">]))</span><span class="o">.</span><span class="n">normalised</span><span class="p">()</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">)</span><span class="o">.</span><span class="n">links</span><span class="p">))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>['strip', 'strip_suffix(-OLD)', 'casefold']
+True
+2
+</code></pre></div>
+<p><code>ts.register_normaliser(name, factory)</code>: <code>factory</code> takes the options as
+keyword arguments and returns a <code>Normaliser</code>. Built-in names cannot be
+replaced. A <code>Normaliser(name, fn)</code> built without a factory works in Python but
+cannot be written to a recipe (<code>NotSerialisableError</code>).</p>
+<h2 id="comparators">Comparators<a class="headerlink" href="#comparators" title="Permanent link">&para;</a></h2>
+<p>A comparator is the rule behind a field. It is any object with:</p>
+<table>
+<thead>
+<tr>
+<th>member</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kind</code></td>
+<td>a name, used in recipes (<code>{kind: my_kind, ...}</code>)</td>
+</tr>
+<tr>
+<td><code>unit</code></td>
+<td>the unit of the distance: <code>"points"</code> (similarity 0..100, distance = 100 − similarity), <code>"units"</code>, <code>"days"</code> or <code>"match"</code> (0/1)</td>
+</tr>
+<tr>
+<td><code>penalty</code></td>
+<td>the distance used for a missing value when the field has <code>missing="penalise"</code></td>
+</tr>
+<tr>
+<td><code>prepare(values)</code></td>
+<td>once per side: turn the column (a Series) into a comparable form, typically a numpy array</td>
+</tr>
+<tr>
+<td><code>distance(left, right, li, ri)</code></td>
+<td>a float distance for every pair <code>(li[k], ri[k])</code> of row positions, as an array; <code>NaN</code> when a value is missing on either side</td>
+</tr>
+<tr>
+<td><code>passes(distance, relax=1.0)</code></td>
+<td>a boolean array: the field's own threshold, widened by <code>relax</code> (≥ 1) for near misses; <code>NaN</code> gives <code>False</code></td>
+</tr>
+<tr>
+<td><code>to_dict()</code></td>
+<td>the configuration as plain data, with <code>kind</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>distance</code> and <code>passes</code> must be pure, vectorised and deterministic: equal
+inputs give equal outputs whatever the order of the pairs. The missing-value
+policy and <code>required</code> are applied for you.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tallystick</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ts</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tallystick</span><span class="w"> </span><span class="kn">import</span> <span class="n">extend</span>
+
+<span class="nd">@ts</span><span class="o">.</span><span class="n">register_comparator</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">TagOverlap</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Share of tags two rows have in common (Jaccard), as similarity points."""</span>
+
+    <span class="n">kind</span> <span class="o">=</span> <span class="s2">"tag_overlap"</span>
+    <span class="n">unit</span> <span class="o">=</span> <span class="s2">"points"</span>
+    <span class="n">penalty</span> <span class="o">=</span> <span class="mf">100.0</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">min_overlap</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">min_overlap</span> <span class="o">=</span> <span class="n">min_overlap</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">prepare</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">values</span><span class="p">:</span> <span class="n">extend</span><span class="o">.</span><span class="n">Column</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+        <span class="c1"># values is a notchwork Column; to_list() gives plain cells, None where missing</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="nb">frozenset</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">","</span><span class="p">))</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="n">v</span> <span class="k">else</span> <span class="kc">None</span>
+                         <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">values</span><span class="o">.</span><span class="n">to_list</span><span class="p">()],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">distance</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">,</span> <span class="n">li</span><span class="p">,</span> <span class="n">ri</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">li</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">left</span><span class="p">[</span><span class="n">li</span><span class="p">],</span> <span class="n">right</span><span class="p">[</span><span class="n">ri</span><span class="p">])):</span>
+            <span class="k">if</span> <span class="n">a</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">b</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">out</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="mf">100.0</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">a</span> <span class="o">&amp;</span> <span class="n">b</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">a</span> <span class="o">|</span> <span class="n">b</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">out</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">passes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">distance</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">relax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+        <span class="n">limit</span> <span class="o">=</span> <span class="mf">100.0</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">min_overlap</span><span class="p">)</span> <span class="o">*</span> <span class="n">relax</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">nan_to_num</span><span class="p">(</span><span class="n">distance</span><span class="p">,</span> <span class="n">nan</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">limit</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"kind"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">kind</span><span class="p">,</span> <span class="s2">"min_overlap"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">min_overlap</span><span class="p">}</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__eq__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">type</span><span class="p">(</span><span class="n">other</span><span class="p">)</span> <span class="ow">is</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="ow">and</span> <span class="n">other</span><span class="o">.</span><span class="n">min_overlap</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">min_overlap</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__hash__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">hash</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">min_overlap</span><span class="p">)</span>
+
+
+<span class="n">spec</span> <span class="o">=</span> <span class="n">ts</span><span class="o">.</span><span class="n">Spec</span><span class="p">([</span><span class="n">ts</span><span class="o">.</span><span class="n">Key</span><span class="p">(</span><span class="s2">"sku"</span><span class="p">),</span> <span class="n">ts</span><span class="o">.</span><span class="n">Field</span><span class="p">(</span><span class="s2">"tags"</span><span class="p">,</span> <span class="n">compare</span><span class="o">=</span><span class="n">TagOverlap</span><span class="p">(</span><span class="mf">0.5</span><span class="p">),</span> <span class="n">weight</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)])</span>
+<span class="n">left</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"sku"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"A1"</span><span class="p">,</span> <span class="s2">"B2"</span><span class="p">],</span> <span class="s2">"tags"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"red,wood,chair"</span><span class="p">,</span> <span class="s2">"blue,steel"</span><span class="p">]})</span>
+<span class="n">right</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"sku"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"A1"</span><span class="p">,</span> <span class="s2">"B2"</span><span class="p">],</span> <span class="s2">"tags"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"chair,red,oak"</span><span class="p">,</span> <span class="s2">"green,glass"</span><span class="p">]})</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">ts</span><span class="o">.</span><span class="n">Plan</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span><span class="o">.</span><span class="n">exact</span><span class="p">()</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">link</span> <span class="ow">in</span> <span class="n">result</span><span class="o">.</span><span class="n">links</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">link</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="n">link</span><span class="o">.</span><span class="n">evidence</span><span class="p">[</span><span class="s2">"tags"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ts</span><span class="o">.</span><span class="n">Spec</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">spec</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span> <span class="o">==</span> <span class="n">spec</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>(0,) FieldEvidence(distance=50.0, passed=True, similarity=50.0)
+(1,) FieldEvidence(distance=100.0, passed=False, similarity=0.0)
+True
+</code></pre></div>
+<p>In your own test suite, <code>extend.check_comparator(TagOverlap())</code> checks the
+contract: array shapes, missing values, determinism, independence of the pair
+order and pickling (so the class must be importable from a module, as it is
+in a package). It raises <code>AssertionError</code> describing the first failed check.</p>
+<p><code>ts.Field(column, compare=MyComparator(), ...)</code> takes every
+<a href="../../concepts/fields/#options-every-field-takes">common field option</a>.
+<code>ts.register_comparator(cls)</code> (also usable as a decorator) makes the class
+buildable from a recipe by its <code>kind</code>, with the other keys of the mapping as
+constructor arguments; <code>extend.comparator_from_dict(data)</code> rebuilds one.</p>
+<p>A comparator can also <strong>propose candidates</strong> for stages, so that a spec
+whose only identifying field is yours still works with <code>fuzzy</code> and <code>assign</code>
+<code>block_on=</code>. Implement one of these methods:</p>
+<table>
+<thead>
+<tr>
+<th>method</th>
+<th>proposes pairs that</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>block_codes(left, right)</code> → <code>(left codes, right codes)</code></td>
+<td>have equal codes</td>
+</tr>
+<tr>
+<td><code>block_range(left, right, relax)</code></td>
+<td>lie within a numeric range of each other</td>
+</tr>
+<tr>
+<td><code>block_tokens(prepared)</code> → <code>(rows, tokens)</code></td>
+<td>share a token</td>
+</tr>
+<tr>
+<td><code>variants(prepared)</code> → <code>[(name, keys), ...]</code></td>
+<td>have equal keys, tried one after another</td>
+</tr>
+</tbody>
+</table>
+<p>The protocols are <code>extend.SupportsEqualBlocking</code>, <code>extend.SupportsRangeBlocking</code>,
+<code>extend.SupportsTokens</code> and <code>extend.SupportsVariants</code>.</p>
+<h2 id="stages">Stages<a class="headerlink" href="#stages" title="Permanent link">&para;</a></h2>
+<p>A stage is a frozen dataclass subclass of <code>extend.Stage</code> with a <code>name</code>, the
+set of things it <code>needs</code> from the spec (<code>"measure"</code>, <code>"key"</code>, ...), and a
+<code>run(ctx, lids, rids)</code> method. <code>lids</code> / <code>rids</code> are the positions of the rows
+still open; <code>ctx</code> (an <code>extend.Context</code>) gives read access to the run:</p>
+<table>
+<thead>
+<tr>
+<th>member</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ctx.spec</code></td>
+<td>the spec</td>
+</tr>
+<tr>
+<td><code>ctx.n(side)</code>, <code>ctx.labels(side)</code></td>
+<td>number of rows, and their labels by position</td>
+</tr>
+<tr>
+<td><code>ctx.order(side)</code></td>
+<td>a fixed rank of every row: the <strong>only</strong> allowed tie-breaker</td>
+</tr>
+<tr>
+<td><code>ctx.values(side, field)</code></td>
+<td>the field's prepared values</td>
+</tr>
+<tr>
+<td><code>ctx.measure(side)</code></td>
+<td>the measure as compared (<code>flip_right</code> / <code>signed</code> applied)</td>
+</tr>
+<tr>
+<td><code>ctx.candidates(lids, rids, block_on=[...], max_per_row=...)</code></td>
+<td>candidate pairs proposed by fields</td>
+</tr>
+<tr>
+<td><code>ctx.distances(edges, fields)</code></td>
+<td>per field, distances and pass masks on candidate pairs</td>
+</tr>
+<tr>
+<td><code>ctx.allowed(edges, exempt=())</code></td>
+<td>pairs not excluded by <code>cannot_link</code>, <code>required</code> fields or <code>missing="block"</code>; <code>exempt</code> names required fields the stage checks with its own evidence</td>
+</tr>
+<tr>
+<td><code>ctx.link_allowed(left, right, rules=None)</code></td>
+<td><code>True</code> when every left × right pair of a proposed link passes the hard rules (as checked by the runner, see below)</td>
+</tr>
+<tr>
+<td><code>ctx.deadline</code></td>
+<td>check <code>ctx.deadline.expired()</code> in long loops and stop cleanly</td>
+</tr>
+<tr>
+<td><code>ctx.progress(done, total)</code></td>
+<td>report progress</td>
+</tr>
+</tbody>
+</table>
+<p>It returns an <code>extend.StageOutput</code> holding <code>links</code> (a list of
+<code>extend.Proposal</code>), <code>notes_left</code> / <code>notes_right</code> (row position → why the row
+was not linked), <code>diagnostics</code>, and <code>stopped</code>: set it to <code>True</code> when the stage
+cut its work short because the deadline expired or the run was cancelled (the
+result is then incomplete). A stage's own limits are not a stop; note them on
+the rows and in <code>diagnostics</code>.</p>
+<p><strong>Every link is checked.</strong> Whatever a stage proposes, built-in or custom, the
+runner checks every left × right pair of every link against <code>cannot_link</code>,
+the <code>required</code> fields, <code>missing="block"</code>, the date and time windows and the
+stage's <code>require</code> fields, and drops a failing link with a note on its rows and
+a diagnostic. A stage states its rules with <code>link_rules()</code>, which returns an
+<code>extend.LinkRules(window=None, require=(), exempt=())</code>. The default takes the
+stage's <code>window</code> attribute; override it when the stage has <code>require=</code> fields
+or its own evidence for a required field. Calling <code>ctx.link_allowed</code> before
+proposing avoids proposals that would be dropped.</p>
+<p>Rules: link only rows you were given, each at most once; never depend on the
+input order (break ties with <code>ctx.order</code>); stop when the deadline expires.
+In your test suite, <code>extend.check_stage(stage)</code> checks these on generated
+data (and that the stage pickles, so define it in an importable module).</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">dataclasses</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tallystick</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ts</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tallystick</span><span class="w"> </span><span class="kn">import</span> <span class="n">extend</span>
+
+<span class="nd">@ts</span><span class="o">.</span><span class="n">register_stage</span>
+<span class="nd">@dataclasses</span><span class="o">.</span><span class="n">dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SameValue</span><span class="p">(</span><span class="n">extend</span><span class="o">.</span><span class="n">Stage</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Pairs rows whose measure is identical and unique on both sides (always reviewed)."""</span>
+
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"same_value"</span>
+    <span class="n">needs</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">({</span><span class="s2">"measure"</span><span class="p">})</span>
+    <span class="n">min_value</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">lids</span><span class="p">,</span> <span class="n">rids</span><span class="p">):</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="n">extend</span><span class="o">.</span><span class="n">StageOutput</span><span class="p">()</span>
+        <span class="n">left</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">measure</span><span class="p">(</span><span class="s2">"left"</span><span class="p">)[</span><span class="n">lids</span><span class="p">],</span> <span class="n">index</span><span class="o">=</span><span class="n">lids</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span>
+        <span class="n">right</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">measure</span><span class="p">(</span><span class="s2">"right"</span><span class="p">)[</span><span class="n">rids</span><span class="p">],</span> <span class="n">index</span><span class="o">=</span><span class="n">rids</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span>
+        <span class="n">left</span> <span class="o">=</span> <span class="n">left</span><span class="p">[</span><span class="o">~</span><span class="n">left</span><span class="o">.</span><span class="n">duplicated</span><span class="p">(</span><span class="n">keep</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">left</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">min_value</span><span class="p">)]</span>
+        <span class="n">right</span> <span class="o">=</span> <span class="n">right</span><span class="p">[</span><span class="o">~</span><span class="n">right</span><span class="o">.</span><span class="n">duplicated</span><span class="p">(</span><span class="n">keep</span><span class="o">=</span><span class="kc">False</span><span class="p">)]</span>
+        <span class="n">partner</span> <span class="o">=</span> <span class="p">{</span><span class="n">value</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">row</span><span class="p">)</span> <span class="k">for</span> <span class="n">row</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">right</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+        <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">left</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">r</span><span class="p">:</span> <span class="n">ctx</span><span class="o">.</span><span class="n">order</span><span class="p">(</span><span class="s2">"left"</span><span class="p">)[</span><span class="n">r</span><span class="p">]):</span>
+            <span class="n">match</span> <span class="o">=</span> <span class="n">partner</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">left</span><span class="p">[</span><span class="n">row</span><span class="p">])</span>
+            <span class="k">if</span> <span class="n">match</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">out</span><span class="o">.</span><span class="n">links</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">extend</span><span class="o">.</span><span class="n">Proposal</span><span class="p">(</span>
+                    <span class="n">kind</span><span class="o">=</span><span class="s2">"one_to_one"</span><span class="p">,</span> <span class="n">stage</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">left</span><span class="o">=</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">row</span><span class="p">),),</span> <span class="n">right</span><span class="o">=</span><span class="p">(</span><span class="n">match</span><span class="p">,),</span>
+                    <span class="n">score</span><span class="o">=</span><span class="p">{},</span> <span class="n">confidence</span><span class="o">=</span><span class="s2">"low"</span><span class="p">,</span> <span class="n">review</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">reason</span><span class="o">=</span><span class="s2">"same value, unique on both sides"</span><span class="p">,</span>
+                    <span class="n">review_reason</span><span class="o">=</span><span class="s2">"linked on the value alone"</span><span class="p">,</span>
+                <span class="p">))</span>
+        <span class="k">return</span> <span class="n">out</span>
+
+
+<span class="n">spec</span> <span class="o">=</span> <span class="n">ts</span><span class="o">.</span><span class="n">Spec</span><span class="p">([</span><span class="n">ts</span><span class="o">.</span><span class="n">Key</span><span class="p">(</span><span class="s2">"ref"</span><span class="p">)],</span> <span class="n">measure</span><span class="o">=</span><span class="n">ts</span><span class="o">.</span><span class="n">Measure</span><span class="p">(</span><span class="s2">"amount"</span><span class="p">))</span>
+<span class="n">plan</span> <span class="o">=</span> <span class="n">ts</span><span class="o">.</span><span class="n">Plan</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span><span class="o">.</span><span class="n">exact</span><span class="p">()</span><span class="o">.</span><span class="n">then</span><span class="p">(</span><span class="n">SameValue</span><span class="p">(</span><span class="n">min_value</span><span class="o">=</span><span class="mi">5</span><span class="p">))</span>           <span class="c1"># as an object</span>
+<span class="n">plan_by_name</span> <span class="o">=</span> <span class="n">ts</span><span class="o">.</span><span class="n">Plan</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span><span class="o">.</span><span class="n">exact</span><span class="p">()</span><span class="o">.</span><span class="n">stage</span><span class="p">(</span><span class="s2">"same_value"</span><span class="p">,</span> <span class="n">min_value</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>  <span class="c1"># by name, as recipes do</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">plan</span> <span class="o">==</span> <span class="n">plan_by_name</span><span class="p">,</span> <span class="n">plan</span><span class="o">.</span><span class="n">describe</span><span class="p">()[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+
+<span class="n">left</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"ref"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"A1"</span><span class="p">,</span> <span class="s2">"B2"</span><span class="p">],</span> <span class="s2">"amount"</span><span class="p">:</span> <span class="p">[</span><span class="mf">10.0</span><span class="p">,</span> <span class="mf">77.0</span><span class="p">]})</span>
+<span class="n">right</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"ref"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"A1"</span><span class="p">,</span> <span class="s2">"ZZ"</span><span class="p">],</span> <span class="s2">"amount"</span><span class="p">:</span> <span class="p">[</span><span class="mf">10.0</span><span class="p">,</span> <span class="mf">77.0</span><span class="p">]})</span>
+<span class="k">for</span> <span class="n">link</span> <span class="ow">in</span> <span class="n">plan</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">)</span><span class="o">.</span><span class="n">links</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">link</span><span class="o">.</span><span class="n">stage</span><span class="p">,</span> <span class="n">link</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="n">link</span><span class="o">.</span><span class="n">right</span><span class="p">,</span> <span class="n">link</span><span class="o">.</span><span class="n">confidence</span><span class="p">,</span> <span class="n">link</span><span class="o">.</span><span class="n">review</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>True {'same_value': {'min_value': 5}}
+exact (0,) (0,) high False
+same_value (1,) (1,) low True
+</code></pre></div>
+<h2 id="stages-as-data-from_dict-and-from_params">Stages as data: <code>from_dict</code> and <code>from_params</code><a class="headerlink" href="#stages-as-data-from_dict-and-from_params" title="Permanent link">&para;</a></h2>
+<p>Every stage, built-in or custom, converts to and from plain data:</p>
+<table>
+<thead>
+<tr>
+<th>method</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>stage.to_dict()</code></td>
+<td><code>{name: {params}}</code>, the recipe form</td>
+</tr>
+<tr>
+<td><code>Stage.from_dict(data)</code></td>
+<td>rebuild from <code>to_dict()</code> output (a bare parameter mapping works too)</td>
+</tr>
+<tr>
+<td><code>Stage.from_params(params)</code></td>
+<td>build from recipe parameters, refusing unknown ones with the list of allowed ones</td>
+</tr>
+<tr>
+<td><code>Stage.options()</code></td>
+<td>the names of the parameters</td>
+</tr>
+<tr>
+<td><code>stage.params()</code></td>
+<td>the parameters as plain data</td>
+</tr>
+</tbody>
+</table>
+<p>Fields do the same with <code>ts.Field.from_dict(data)</code> (any kind, from its <code>kind</code>
+entry) and <code>ts.Key.from_dict(data)</code> etc.</p>
+<h2 id="plugins-through-entry-points">Plugins through entry points<a class="headerlink" href="#plugins-through-entry-points" title="Permanent link">&para;</a></h2>
+<p>An installed package can publish normalisers, comparators and stages so that
+recipes can use them by name without any import. Declare them in the
+package's <code>pyproject.toml</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="k">[project.entry-points.</span><span class="s2">"tallystick.normalisers"</span><span class="k">]</span>
+<span class="n">strip_suffix</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"mypackage.matching:strip_suffix"</span>
+
+<span class="k">[project.entry-points.</span><span class="s2">"tallystick.comparators"</span><span class="k">]</span>
+<span class="n">tag_overlap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"mypackage.matching:TagOverlap"</span>
+
+<span class="k">[project.entry-points.</span><span class="s2">"tallystick.stages"</span><span class="k">]</span>
+<span class="n">same_value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"mypackage.matching:SameValue"</span>
+</code></pre></div>
+<p>A normaliser entry point is a factory (as for <code>ts.register_normaliser</code>); a
+comparator or stage entry point is the class. They are loaded the first time
+a name is not found among the built-in and registered ones.</p>
+<h2 id="api">API<a class="headerlink" href="#api" title="Permanent link">&para;</a></h2>
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tallystick.extend.Comparator" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">tallystick.extend.Comparator</span>
+
+
+<a href="#tallystick.extend.Comparator" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents first">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="typing.Protocol">Protocol</span></code></p>
+
+
+
+        <p>The algorithm behind a field: prepare once per side, score edges vectorised.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="tallystick.extend.Comparator.kind">kind</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>registry name, e.g. <code>"text"</code> or <code>"jaccard_tags"</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tallystick.extend.Comparator.unit">unit</span></code></td>
+            <td>
+                  <code><span title="notchwork.extend.Unit">Unit</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>unit of the distance (see :data:<code>Unit</code>); <code>"points"</code> means
+<code>similarity = 100 - distance</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tallystick.extend.Comparator.penalty">penalty</span></code></td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>distance used for a missing value when the field has
+<code>missing="penalise"</code> (text: 100, match: 1, numeric/date: chosen by
+the comparator, documented on it).</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+        <p>Contract: <code>distance</code> and <code>passes</code> are pure, vectorised and
+deterministic (equal inputs give equal outputs, independent of edge
+order); they may run concurrently on disjoint edge lists.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tallystick.extend.Comparator.prepare" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">prepare</span>
+
+
+<a href="#tallystick.extend.Comparator.prepare" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">prepare</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Once per side: turn the column (or derived column) into a comparable form.</p>
+<p><code>values</code> is the field's column of one side (<code>values.name</code> is the
+field name). Read <code>values.missing</code> to find missing cells; the
+entries of <code>values.values</code> under it are placeholders, never data.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tallystick.extend.Comparator.distance" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">distance</span>
+
+
+<a href="#tallystick.extend.Comparator.distance" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">distance</span><span class="p">(</span><span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">,</span> <span class="n">li</span><span class="p">,</span> <span class="n">ri</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>float64 distance for every edge <code>(li[k], ri[k])</code>; <code>NaN</code> = missing on a side.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tallystick.extend.Comparator.passes" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">passes</span>
+
+
+<a href="#tallystick.extend.Comparator.passes" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">passes</span><span class="p">(</span><span class="n">distance</span><span class="p">,</span> <span class="n">relax</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>bool mask: the field's own threshold, widened by <code>relax</code> (&gt;= 1) for near misses.</p>
+<p><code>NaN</code> distances must give <code>False</code>; the engine decides what a
+missing value means from the field's <code>missing</code> policy.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tallystick.extend.Comparator.to_dict" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">to_dict</span>
+
+
+<a href="#tallystick.extend.Comparator.to_dict" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">to_dict</span><span class="p">()</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Serialised configuration (<code>{"kind": ..., ...}</code>).</p>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="tallystick.errors.NotSerialisableError (notchwork.errors.NotSerialisableError)" href="../errors/#tallystick.errors.NotSerialisableError">NotSerialisableError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>holds a Python callable that is not registered.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tallystick.extend.Stage" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">tallystick.extend.Stage</span>
+
+
+<a href="#tallystick.extend.Stage" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents first">
+
+
+
+        <p>Base class of a matching stage. Subclasses are small dataclasses of parameters.</p>
+<p>Subclasses set the class attributes, validate their own parameters in
+<code>__post_init__</code> (raising <code>ConfigError</code>) and implement :meth:<code>run</code>.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="tallystick.extend.Stage.name">name</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>public stage name (<code>"exact"</code>, <code>"groups"</code>, ...), also the recipe key.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tallystick.extend.Stage.scope">scope</span></code></td>
+            <td>
+                  <code><span title="notchwork.extend.Scope">Scope</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>where the stage runs in a partitioned run (see :data:<code>Scope</code>).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tallystick.extend.Stage.needs">needs</span></code></td>
+            <td>
+                  <code><span title="frozenset">frozenset</span>[<span title="notchwork.extend.Need">Need</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>what the spec must provide (see :data:<code>Need</code>), checked by :meth:<code>validate</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tallystick.extend.Stage.extends_links">extends_links</span></code></td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>True</code> lets the stage <em>grow</em> earlier links: it sees
+them in :attr:<code>Context.links</code> and may return a proposal holding
+every row of exactly one earlier (non-<code>fixed</code>) link plus open
+rows; the runner replaces that link by the grown one. A proposal
+overlapping several links, or only part of one, is an
+<code>InvariantError</code>. Proposals sharing no row are ordinary new links.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tallystick.extend.Stage.link_rules" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">link_rules</span>
+
+
+<a href="#tallystick.extend.Stage.link_rules" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">link_rules</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>The hard rules the runner checks on every link this stage proposes.</p>
+<p>The default takes the stage's <code>window</code> attribute when it is a parsed
+<code>datetime.timedelta</code> (the built-in stages parse it at construction)
+and no further fields. Stages with <code>require=</code> fields or their own
+evidence for a required field override this.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tallystick.extend.Stage.validate" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">validate</span>
+
+
+<a href="#tallystick.extend.Stage.validate" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">validate</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Check the stage against the spec when it is added to a plan.</p>
+<p>The default checks :attr:<code>needs</code>; stages that name fields (<code>on=</code>,
+<code>block_on=</code>) extend it to check that those fields exist.</p>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="tallystick.errors.ConfigError (notchwork.errors.ConfigError)" href="../errors/#tallystick.errors.ConfigError">ConfigError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the spec cannot support this stage.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tallystick.extend.Stage.run" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">run</span>
+
+
+<a href="#tallystick.extend.Stage.run" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">run</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="n">lids</span><span class="p">,</span> <span class="n">rids</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Link rows among the open positions <code>lids</code> (left) and <code>rids</code> (right).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tallystick.extend.Stage.params" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">params</span>
+
+
+<a href="#tallystick.extend.Stage.params" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">params</span><span class="p">()</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Public parameters in plain form (for <code>Plan.describe()</code> and recipes).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tallystick.extend.Stage.to_dict" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">to_dict</span>
+
+
+<a href="#tallystick.extend.Stage.to_dict" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">to_dict</span><span class="p">()</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p><code>{name: params}</code>, the recipe form of the stage.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tallystick.extend.Stage.options" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">options</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+<a href="#tallystick.extend.Stage.options" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">options</span><span class="p">()</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Names of the parameters the stage is built from (its constructor's keywords).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tallystick.extend.Stage.from_params" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">from_params</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+<a href="#tallystick.extend.Stage.from_params" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">from_params</span><span class="p">(</span><span class="n">params</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Build the stage from recipe parameters, rejecting unknown ones.</p>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="tallystick.errors.ConfigError (notchwork.errors.ConfigError)" href="../errors/#tallystick.errors.ConfigError">ConfigError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>an unknown parameter (the message lists the allowed
+ones) or an invalid value.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tallystick.extend.Stage.from_dict" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">from_dict</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+<a href="#tallystick.extend.Stage.from_dict" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">from_dict</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Rebuild the stage from :meth:<code>to_dict</code> output (<code>{name: params}</code>).</p>
+<p><code>Exact.from_dict(stage.to_dict()) == stage</code>. A bare parameter
+mapping (without the name) is accepted too.</p>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="tallystick.errors.ConfigError (notchwork.errors.ConfigError)" href="../errors/#tallystick.errors.ConfigError">ConfigError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the mapping names another stage, or see :meth:<code>from_params</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tallystick.extend.Context" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">tallystick.extend.Context</span>
+
+
+<a href="#tallystick.extend.Context" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents first">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="typing.Protocol">Protocol</span></code></p>
+
+
+
+        <p>Read-only view of one run that stages work against.</p>
+<p>Sides are addressed by name (<code>"left"</code>/<code>"right"</code>), fields by
+<code>Field.name</code>. Row positions are 0..n-1 of each prepared side. All
+methods are safe to call concurrently from partitions.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="spec
+
+
+  
+      property
+   (tallystick.extend.Context.spec)" href="#tallystick.extend.Context.spec">spec</a></code></td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="tallystick.spec.Spec
+
+
+  
+      dataclass
+   (notchwork.spec.Spec)" href="../spec/#tallystick.spec.Spec">Spec</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the spec of the run.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="deadline
+
+
+  
+      property
+   (tallystick.extend.Context.deadline)" href="#tallystick.extend.Context.deadline">deadline</a></code></td>
+            <td>
+                  <code><span title="notchwork.extend.Deadline">Deadline</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>shared budget / cancellation (check it in long loops).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="links
+
+
+  
+      property
+   (tallystick.extend.Context.links)" href="#tallystick.extend.Context.links">links</a></code></td>
+            <td>
+                  <code><span title="collections.abc.Sequence">Sequence</span>[<a class="autorefs autorefs-internal" title="tallystick.extend.Proposal
+
+
+  
+      dataclass
+   (notchwork.extend.Proposal)" href="#tallystick.extend.Proposal">Proposal</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the links made earlier in this run (<code>fixed</code> ones included),
+read-only; filled only for stages whose class sets
+<code>extends_links = True</code>, empty otherwise.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="tallystick.extend.Context.spec" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">spec</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+<a href="#tallystick.extend.Context.spec" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">spec</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>The spec of the run.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="tallystick.extend.Context.links" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">links</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+<a href="#tallystick.extend.Context.links" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">links</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Earlier links of the run (only for stages with <code>extends_links = True</code>).</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="tallystick.extend.Context.deadline" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">deadline</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+<a href="#tallystick.extend.Context.deadline" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">deadline</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Shared budget / cancellation.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tallystick.extend.Context.n" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">n</span>
+
+
+<a href="#tallystick.extend.Context.n" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">n</span><span class="p">(</span><span class="n">side</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Number of rows on <code>side</code>.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tallystick.extend.Context.labels" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">labels</span>
+
+
+<a href="#tallystick.extend.Context.labels" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">labels</span><span class="p">(</span><span class="n">side</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Row labels (<code>Spec</code> id column, else the index) by position.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tallystick.extend.Context.order" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">order</span>
+
+
+<a href="#tallystick.extend.Context.order" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">order</span><span class="p">(</span><span class="n">side</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Canonical rank of every row; the only allowed tie-breaker.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tallystick.extend.Context.values" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">values</span>
+
+
+<a href="#tallystick.extend.Context.values" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">values</span><span class="p">(</span><span class="n">side</span><span class="p">,</span> <span class="n">field</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>The field's prepared values (<code>Comparator.prepare</code> output) for <code>side</code>.</p>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="tallystick.errors.ConfigError (notchwork.errors.ConfigError)" href="../errors/#tallystick.errors.ConfigError">ConfigError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>no field with that name.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tallystick.extend.Context.measure" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">measure</span>
+
+
+<a href="#tallystick.extend.Context.measure" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">measure</span><span class="p">(</span><span class="n">side</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>float64 measure values as compared (<code>flip_right</code> / <code>signed</code> applied).</p>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="tallystick.errors.ConfigError (notchwork.errors.ConfigError)" href="../errors/#tallystick.errors.ConfigError">ConfigError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the spec has no measure.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tallystick.extend.Context.tokens" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">tokens</span>
+
+
+<a href="#tallystick.extend.Context.tokens" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">tokens</span><span class="p">(</span><span class="n">side</span><span class="p">,</span> <span class="n">field</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p><code>(row, token)</code> pairs of a field (default: the first <code>Key</code>).</p>
+<p>Built once per side and cached: <code>row</code> (int64 row positions) and
+<code>token</code> (object array of <code>str</code>). Read them with
+:func:<code>token_arrays</code>, which returns <code>(row, token)</code>.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tallystick.extend.Context.candidates" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">candidates</span>
+
+
+<a href="#tallystick.extend.Context.candidates" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">candidates</span><span class="p">(</span><span class="n">lids</span><span class="p">,</span> <span class="n">rids</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">block_on</span><span class="p">,</span> <span class="n">max_per_row</span><span class="p">,</span> <span class="n">relax</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Candidate pairs among the open rows, by the blockers of <code>block_on</code>.</p>
+<p>Several fields are a union of their candidates, de-duplicated. The
+name <code>"measure"</code> blocks on the measure. Rows with more than
+<code>max_per_row</code> candidates are capped and reported in the result.</p>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="tallystick.errors.ConfigError (notchwork.errors.ConfigError)" href="../errors/#tallystick.errors.ConfigError">ConfigError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>a named field offers no blocking.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tallystick.extend.Context.distances" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">distances</span>
+
+
+<a href="#tallystick.extend.Context.distances" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">distances</span><span class="p">(</span><span class="n">edges</span><span class="p">,</span> <span class="n">fields</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">relax</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Per field, distances and pass masks on <code>edges</code> (missing policy applied).</p>
+<p><code>window</code> (a <code>datetime.timedelta</code>) overrides the window of every
+<code>Date</code>/<code>Time</code> field in <code>fields</code>; <code>relax</code> widens every
+threshold (near misses). Evaluated cheapest field first.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tallystick.extend.Context.allowed" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">allowed</span>
+
+
+<a href="#tallystick.extend.Context.allowed" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">allowed</span><span class="p">(</span><span class="n">edges</span><span class="p">,</span> <span class="n">exempt</span><span class="o">=</span><span class="p">())</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>bool mask: not <code>cannot_link</code>, every <code>required</code> field passes, no
+<code>missing="block"</code> field is missing. Stages apply it to every edge they keep.</p>
+<p><code>exempt</code> names required fields whose whole-value test the stage
+replaces with its own evidence (<code>groups</code> relates rows by shared Key
+parts, so <code>"SO-1004 / 1"</code> may join <code>"SO-1004"</code> under a required
+Key); a <code>missing="block"</code> value still blocks.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tallystick.extend.Context.link_allowed" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">link_allowed</span>
+
+
+<a href="#tallystick.extend.Context.link_allowed" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">link_allowed</span><span class="p">(</span><span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">,</span> <span class="n">rules</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>True when every <code>left x right</code> pair of a proposed link passes the hard rules.</p>
+<p>The hard rules are <code>cannot_link</code>, <code>required</code> fields and
+<code>missing="block"</code> (as :meth:<code>allowed</code>), the window of every
+windowed <code>Date</code>/<code>Time</code> field (<code>rules.window</code> overrides it) and
+every field in <code>rules.require</code>. The runner applies the same check to
+every proposal of every stage and drops the ones that fail, so a stage
+may use this to avoid proposing them in the first place.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tallystick.extend.Context.forbidden" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">forbidden</span>
+
+
+<a href="#tallystick.extend.Context.forbidden" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">forbidden</span><span class="p">(</span><span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>True when any pair of these rows is a <code>cannot_link</code> (group subset check).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tallystick.extend.Context.progress" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">progress</span>
+
+
+<a href="#tallystick.extend.Context.progress" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">progress</span><span class="p">(</span><span class="n">done</span><span class="p">,</span> <span class="n">total</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Report progress of the current stage (throttled; may raise to abort).</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tallystick.extend.StageOutput" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">tallystick.extend.StageOutput</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#tallystick.extend.StageOutput" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">StageOutput</span><span class="p">(</span>
+    <span class="n">links</span><span class="o">=</span><span class="nb">list</span><span class="p">(),</span>
+    <span class="n">notes_left</span><span class="o">=</span><span class="nb">dict</span><span class="p">(),</span>
+    <span class="n">notes_right</span><span class="o">=</span><span class="nb">dict</span><span class="p">(),</span>
+    <span class="n">diagnostics</span><span class="o">=</span><span class="nb">list</span><span class="p">(),</span>
+    <span class="n">stopped</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+
+
+        <p>What one stage returns.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="tallystick.extend.StageOutput.links">links</span></code></td>
+            <td>
+                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" title="tallystick.extend.Proposal
+
+
+  
+      dataclass
+   (notchwork.extend.Proposal)" href="#tallystick.extend.Proposal">Proposal</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>proposed links.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tallystick.extend.StageOutput.notes_left">notes_left</span></code></td>
+            <td>
+                  <code><span title="dict">dict</span>[<span title="int">int</span>, <span title="str">str</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>left row position -&gt; why that row was not linked (only
+shown for rows that end up unmatched).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tallystick.extend.StageOutput.notes_right">notes_right</span></code></td>
+            <td>
+                  <code><span title="dict">dict</span>[<span title="int">int</span>, <span title="str">str</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the same for right rows.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tallystick.extend.StageOutput.diagnostics">diagnostics</span></code></td>
+            <td>
+                  <code><span title="list">list</span>[<span title="str">str</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>run-level messages (budget exhausted, caps hit, ...).
+Messages are for people; the runner never reads their text.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tallystick.extend.StageOutput.stopped">stopped</span></code></td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>True when the stage cut its work short because the run's
+deadline expired or the run was cancelled. The run is then
+reported as incomplete (<code>Result.complete</code> False). A stage's own
+limits (<code>search_budget</code>, size caps) are not a stop: they are
+noted on the rows and in <code>diagnostics</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tallystick.extend.StageOutput.note" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">note</span>
+
+
+<a href="#tallystick.extend.StageOutput.note" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">note</span><span class="p">(</span><span class="n">side</span><span class="p">,</span> <span class="n">ids</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Attach <code>text</code> to every row in <code>ids</code> on <code>side</code> (later notes win).</p>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>side</code> is not <code>"left"</code> or <code>"right"</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tallystick.extend.Proposal" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">tallystick.extend.Proposal</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#tallystick.extend.Proposal" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">Proposal</span><span class="p">(</span>
+    <span class="n">kind</span><span class="p">,</span>
+    <span class="n">stage</span><span class="p">,</span>
+    <span class="n">left</span><span class="p">,</span>
+    <span class="n">right</span><span class="p">,</span>
+    <span class="n">score</span><span class="p">,</span>
+    <span class="n">confidence</span><span class="p">,</span>
+    <span class="n">review</span><span class="p">,</span>
+    <span class="n">reason</span><span class="p">,</span>
+    <span class="n">review_reason</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">evidence</span><span class="o">=</span><span class="nb">dict</span><span class="p">(),</span>
+    <span class="n">margin</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">residual</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+
+
+        <p>A link between row <em>positions</em>, proposed by a stage.</p>
+<p>The runner turns proposals into public <code>Link</code> objects (labels, totals,
+link ids).</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="tallystick.extend.Proposal.kind">kind</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>"one_to_one"</code>, <code>"group"</code>, <code>"reversal"</code>, <code>"partial"</code>,
+<code>"fixed"</code>; custom stages may use other kinds.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tallystick.extend.Proposal.stage">stage</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>stage name (<code>"key:&lt;normaliser&gt;"</code> for derived-key passes).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tallystick.extend.Proposal.left">left</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<span title="int">int</span>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>left row positions (a reversal uses one side only).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tallystick.extend.Proposal.right">right</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<span title="int">int</span>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>right row positions.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tallystick.extend.Proposal.score">score</span></code></td>
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="float">float</span> | None]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>flat evidence numbers shown to the user (gaps, similarity, cost ...).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tallystick.extend.Proposal.confidence">confidence</span></code></td>
+            <td>
+                  <code><span title="notchwork.extend.Confidence">Confidence</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>"high"</code>, <code>"medium"</code> or <code>"low"</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tallystick.extend.Proposal.review">review</span></code></td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>True when a person should check the link.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tallystick.extend.Proposal.reason">reason</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>why the rows were linked.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tallystick.extend.Proposal.review_reason">review_reason</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>why review is needed (<code>None</code> when <code>review</code> is False).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tallystick.extend.Proposal.evidence">evidence</span></code></td>
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <a class="autorefs autorefs-internal" title="tallystick.extend.FieldEvidence
+
+
+  
+      dataclass
+   (notchwork.extend.FieldEvidence)" href="../result/#tallystick.extend.FieldEvidence">FieldEvidence</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>per field name, how it compared (for a link of several rows: its
+worst pair per field, e.g. the largest date gap).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tallystick.extend.Proposal.margin">margin</span></code></td>
+            <td>
+                  <code><span title="float">float</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>cost/score gap to the best rejected alternative, <code>None</code> if
+there was no alternative (a small margin means an uncertain choice).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tallystick.extend.Proposal.residual">residual</span></code></td>
+            <td>
+                  <code><span title="float">float</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>open measure amount of a <code>partial</code> link, else <code>None</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tallystick.extend.LinkRules" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">tallystick.extend.LinkRules</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#tallystick.extend.LinkRules" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">LinkRules</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">require</span><span class="o">=</span><span class="p">(),</span> <span class="n">exempt</span><span class="o">=</span><span class="p">())</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+
+
+        <p>The hard rules every <code>left x right</code> pair of a stage's links must pass.</p>
+<p><code>cannot_link</code>, <code>required</code> fields and <code>missing="block"</code> always apply;
+these attributes say how a stage adjusts the rest. The runner checks every
+proposal of every stage against its stage's rules (<code>Stage.link_rules</code>)
+and drops a proposal with a failing pair, noting why on its rows.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="tallystick.extend.LinkRules.window">window</span></code></td>
+            <td>
+                  <code><span title="datetime.timedelta">timedelta</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the stage's window override for every <code>Date</code>/<code>Time</code> field
+(a parsed <code>datetime.timedelta</code>); <code>None</code> uses the fields' own
+windows.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tallystick.extend.LinkRules.require">require</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<span title="str">str</span>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>further fields every pair must pass (<code>groups(require=...)</code>).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tallystick.extend.LinkRules.exempt">exempt</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<span title="str">str</span>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>required fields whose whole-value test the stage replaces
+with its own evidence (the relate Keys of <code>groups</code>/<code>partial</code>:
+sharing a reference part relates <code>"SO-1004 / 1"</code> to <code>"SO-1004"</code>).</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tallystick.extend.check_comparator" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">tallystick.extend.check_comparator</span>
+
+
+<a href="#tallystick.extend.check_comparator" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">check_comparator</span><span class="p">(</span><span class="n">comparator</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Conformance checks for a custom comparator (shapes, NaN handling,
+determinism, independence of edge order, picklability).</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>comparator</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="tallystick.extend.Comparator (notchwork.extend.Comparator)" href="#tallystick.extend.Comparator">Comparator</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the comparator to check.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>values</code>
+            </td>
+            <td>
+                  <code><span title="notchwork._table.Column">Column</span> | <span title="collections.abc.Sequence">Sequence</span>[<span title="typing.Any">Any</span>] | <span title="numpy.ndarray">ndarray</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>typical values to check it on: a :class:<code>Column</code>, or a list or
+numpy array (read with :meth:<code>Column.from_values</code>; <code>None</code> and
+<code>NaN</code> cells are missing). Default: small built-in samples of
+text, numbers and timestamps.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="AssertionError">AssertionError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>describing the first failed check.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tallystick.extend.check_stage" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">tallystick.extend.check_stage</span>
+
+
+<a href="#tallystick.extend.check_stage" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">check_stage</span><span class="p">(</span><span class="n">stage</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">spec</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">left</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">right</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Conformance checks for a custom stage (links only open rows, at most
+once, deterministic, honours the deadline).</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>stage</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="tallystick.extend.Stage (notchwork.extend.Stage)" href="#tallystick.extend.Stage">Stage</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the stage to check.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>spec</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="tallystick.spec.Spec
+
+
+  
+      dataclass
+   (notchwork.spec.Spec)" href="../spec/#tallystick.spec.Spec">Spec</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the spec to run it with; pass it with <code>left</code> and <code>right</code>,
+or none of the three (default: a key + measure + date spec on
+about 300 seeded rows per side).</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>left</code>
+            </td>
+            <td>
+                  <code><span title="typing.Any">Any</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the left table, in any form <code>Plan.run</code> reads (a mapping of
+columns, records, a <code>Table</code>, or with the <code>tallystick</code> package
+a pandas / polars / Arrow table).</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>right</code>
+            </td>
+            <td>
+                  <code><span title="typing.Any">Any</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the right table, in the same forms.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="AssertionError">AssertionError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>describing the first failed check.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tallystick.extend.register_comparator" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">tallystick.extend.register_comparator</span>
+
+
+<a href="#tallystick.extend.register_comparator" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">register_comparator</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Class decorator: make a comparator class buildable from a recipe by its <code>kind</code>.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tallystick.extend.register_stage" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">tallystick.extend.register_stage</span>
+
+
+<a href="#tallystick.extend.register_stage" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">register_stage</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Class decorator: make a stage usable by name in <code>Plan.stage</code> and recipes.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tallystick.extend.register_normaliser" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">tallystick.extend.register_normaliser</span>
+
+
+<a href="#tallystick.extend.register_normaliser" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">register_normaliser</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">factory</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Make a normaliser factory usable by name in <code>Key(normalise=[...])</code> and recipes.</p>
+
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright (c) 2026 Jasmin Guberinic. Free to use, not open source.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

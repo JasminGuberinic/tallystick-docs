@@ -1,0 +1,2527 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Explainable two-sided record matching.">
+      
+      
+      
+        <link rel="canonical" href="https://jasminguberinic.github.io/tallystick-docs/concepts/plans/">
+      
+      
+        <link rel="prev" href="../measure/">
+      
+      
+        <link rel="next" href="../links/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Plans and stages - tallystick</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#plans-and-stages" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="tallystick" class="md-header__button md-logo" aria-label="tallystick" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            tallystick
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Plans and stages
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/JasminGuberinic/tallystick-docs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    tallystick-docs
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="tallystick" class="md-nav__button md-logo" aria-label="tallystick" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    tallystick
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/JasminGuberinic/tallystick-docs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    tallystick-docs
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fields/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fields and comparators
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../measure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measure and balance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plans and stages
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plans and stages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-stages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The stages
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-plandefault-builds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Plan.default builds
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#building-a-plan-by-hand" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Building a plan by hand
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#options-shared-by-stages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options shared by stages
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exact" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        exact
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#normalised" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        normalised
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fuzzy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fuzzy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        groups
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reversals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        reversals
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#partial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        partial
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#assign" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        assign
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#attach" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        attach
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fallback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fallback
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stages-as-objects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stages as objects
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../links/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Links, confidence and review
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../constraints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Constraints and continuing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../runs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running a plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Errors and warnings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/customers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Customers across two systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Source vs migrated table
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/orders-shipments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Orders vs partial shipments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/events-records/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events vs records by time window
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/ledger-bank/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ledger vs bank statement from files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/why-no-match/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Why didn't this row match?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/tuning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tuning a plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/recipe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recipes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command line
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/io/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reading files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/result/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results and exports
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/evaluate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evaluation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/extend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Extending
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/spec/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API: spec and fields
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/derive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API: derived columns
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/normalise/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API: normalisers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API: plan and running
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/compare/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API: table comparison
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API: errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-stages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The stages
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-plandefault-builds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Plan.default builds
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#building-a-plan-by-hand" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Building a plan by hand
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#options-shared-by-stages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options shared by stages
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exact" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        exact
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#normalised" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        normalised
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fuzzy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fuzzy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        groups
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reversals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        reversals
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#partial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        partial
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#assign" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        assign
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#attach" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        attach
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fallback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fallback
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stages-as-objects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stages as objects
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="plans-and-stages">Plans and stages<a class="headerlink" href="#plans-and-stages" title="Permanent link">&para;</a></h1>
+<p>A <strong>plan</strong> is an ordered cascade of <strong>stages</strong>, most certain evidence first.
+Each stage sees only the rows that are still open, links what it is sure
+about and leaves the rest for the next stage. A row is never in two links.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">tallystick</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ts</span>
+
+<span class="n">spec</span> <span class="o">=</span> <span class="n">ts</span><span class="o">.</span><span class="n">Spec</span><span class="p">([</span><span class="n">ts</span><span class="o">.</span><span class="n">Key</span><span class="p">(</span><span class="s2">"reference"</span><span class="p">),</span> <span class="n">ts</span><span class="o">.</span><span class="n">Date</span><span class="p">(</span><span class="s2">"date"</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="mi">10</span><span class="p">)],</span>
+               <span class="n">measure</span><span class="o">=</span><span class="n">ts</span><span class="o">.</span><span class="n">Measure</span><span class="p">(</span><span class="s2">"amount"</span><span class="p">))</span>
+<span class="n">plan</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">ts</span><span class="o">.</span><span class="n">Plan</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">exact</span><span class="p">()</span>          <span class="c1"># identical references</span>
+    <span class="o">.</span><span class="n">normalised</span><span class="p">()</span>     <span class="c1"># equal after normalisation</span>
+    <span class="o">.</span><span class="n">groups</span><span class="p">()</span>         <span class="c1"># several rows whose totals agree</span>
+    <span class="o">.</span><span class="n">assign</span><span class="p">()</span>         <span class="c1"># best overall pairing of what is left</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">([</span><span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">stage</span><span class="p">))</span> <span class="k">for</span> <span class="n">stage</span> <span class="ow">in</span> <span class="n">plan</span><span class="o">.</span><span class="n">describe</span><span class="p">()])</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>['exact', 'normalised', 'groups', 'assign']
+</code></pre></div>
+<p>Every builder method returns a <strong>new</strong> plan; a plan is immutable, can be
+reused for many runs and run from several threads at once.</p>
+<h2 id="the-stages">The stages<a class="headerlink" href="#the-stages" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>stage</th>
+<th>links</th>
+<th>typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#exact"><code>exact</code></a></td>
+<td>1:1, identical identifiers as written</td>
+<td>same reference on both sides</td>
+</tr>
+<tr>
+<td><a href="#normalised"><code>normalised</code></a></td>
+<td>1:1, equal after normalisation, then each <code>also</code> variant</td>
+<td><code>INV-001</code> vs <code>inv 1</code></td>
+</tr>
+<tr>
+<td><a href="#fuzzy"><code>fuzzy</code></a></td>
+<td>1:1, similar text among candidates</td>
+<td>misspelt names, reformatted references</td>
+</tr>
+<tr>
+<td><a href="#groups"><code>groups</code></a></td>
+<td>N-to-M, related rows whose totals agree</td>
+<td>split deliveries, one transfer settling several items</td>
+</tr>
+<tr>
+<td><a href="#reversals"><code>reversals</code></a></td>
+<td>a row and the row cancelling it, on the same side</td>
+<td>a posting and its correction</td>
+</tr>
+<tr>
+<td><a href="#partial"><code>partial</code></a></td>
+<td>one row partly covered by related rows; the rest is the residual</td>
+<td>short shipments, part payments</td>
+</tr>
+<tr>
+<td><a href="#assign"><code>assign</code></a></td>
+<td>1:1, the best overall pairing by weighted field distances</td>
+<td>what is left, without a shared key</td>
+</tr>
+<tr>
+<td><a href="#attach"><code>attach</code></a></td>
+<td>grows a link with near-duplicate copies on one side</td>
+<td>a customer entered twice in one system</td>
+</tr>
+<tr>
+<td><a href="#fallback"><code>fallback</code></a></td>
+<td>1:1 on the measure (or chosen fields) alone, always reviewed</td>
+<td>last resort</td>
+</tr>
+</tbody>
+</table>
+<p><code>ts.STAGES</code> maps these names to their classes, in this cascade order.</p>
+<h2 id="what-plandefault-builds">What <code>Plan.default</code> builds<a class="headerlink" href="#what-plandefault-builds" title="Permanent link">&para;</a></h2>
+<p><code>ts.Plan.default(spec)</code> picks the stages the spec can support:</p>
+<table>
+<thead>
+<tr>
+<th>stage</th>
+<th>included when the spec has</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>exact</code>, <code>normalised</code></td>
+<td>an identifier field (<code>Key</code>, <code>Equal</code> or <code>Category</code>)</td>
+</tr>
+<tr>
+<td><code>fuzzy</code></td>
+<td>a <code>Key</code> or <code>Text</code> field and something to find candidates with</td>
+</tr>
+<tr>
+<td><code>groups</code>, <code>reversals</code></td>
+<td>a measure and a <code>Key</code></td>
+</tr>
+<tr>
+<td><code>assign</code></td>
+<td>something to find candidates with</td>
+</tr>
+<tr>
+<td><code>fallback</code></td>
+<td>a measure</td>
+</tr>
+</tbody>
+</table>
+<p>"Something to find candidates with" is a measure, a <code>Key</code>, a <code>Category</code> or
+<code>Equal</code> field, a <code>Text</code> with <code>block=</code>, or a <code>Date</code>/<code>Time</code>/<code>Number</code> with a
+window or tolerance.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">tallystick</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ts</span>
+
+<span class="n">specs</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"key + date + measure"</span><span class="p">:</span> <span class="n">ts</span><span class="o">.</span><span class="n">Spec</span><span class="p">([</span><span class="n">ts</span><span class="o">.</span><span class="n">Key</span><span class="p">(</span><span class="s2">"ref"</span><span class="p">),</span> <span class="n">ts</span><span class="o">.</span><span class="n">Date</span><span class="p">(</span><span class="s2">"date"</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="mi">10</span><span class="p">)],</span>
+                                    <span class="n">measure</span><span class="o">=</span><span class="n">ts</span><span class="o">.</span><span class="n">Measure</span><span class="p">(</span><span class="s2">"amount"</span><span class="p">)),</span>
+    <span class="s2">"key only"</span><span class="p">:</span> <span class="n">ts</span><span class="o">.</span><span class="n">Spec</span><span class="p">([</span><span class="n">ts</span><span class="o">.</span><span class="n">Key</span><span class="p">(</span><span class="s2">"ref"</span><span class="p">)]),</span>
+    <span class="s2">"names + country"</span><span class="p">:</span> <span class="n">ts</span><span class="o">.</span><span class="n">Spec</span><span class="p">([</span><span class="n">ts</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span><span class="s2">"name"</span><span class="p">,</span> <span class="n">block</span><span class="o">=</span><span class="s2">"tokens"</span><span class="p">),</span>
+                                <span class="n">ts</span><span class="o">.</span><span class="n">Category</span><span class="p">(</span><span class="s2">"country"</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">)]),</span>
+    <span class="s2">"measure + date"</span><span class="p">:</span> <span class="n">ts</span><span class="o">.</span><span class="n">Spec</span><span class="p">([</span><span class="n">ts</span><span class="o">.</span><span class="n">Date</span><span class="p">(</span><span class="s2">"date"</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="mi">3</span><span class="p">)],</span> <span class="n">measure</span><span class="o">=</span><span class="n">ts</span><span class="o">.</span><span class="n">Measure</span><span class="p">(</span><span class="s2">"amount"</span><span class="p">)),</span>
+<span class="p">}</span>
+<span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">spec</span> <span class="ow">in</span> <span class="n">specs</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">:</span><span class="s2">&lt;22</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="p">[</span><span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">stage</span><span class="p">))</span> <span class="k">for</span> <span class="n">stage</span> <span class="ow">in</span> <span class="n">ts</span><span class="o">.</span><span class="n">Plan</span><span class="o">.</span><span class="n">default</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span><span class="o">.</span><span class="n">describe</span><span class="p">()])</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>key + date + measure   ['exact', 'normalised', 'fuzzy', 'groups', 'reversals', 'assign', 'fallback']
+key only               ['exact', 'normalised', 'fuzzy', 'assign']
+names + country        ['exact', 'normalised', 'fuzzy', 'assign']
+measure + date         ['assign', 'fallback']
+</code></pre></div>
+<p>When no stage fits, <code>Plan.default</code> raises <code>ConfigError</code> and says what each
+field would need:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">tallystick</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ts</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">ts</span><span class="o">.</span><span class="n">Plan</span><span class="o">.</span><span class="n">default</span><span class="p">(</span><span class="n">ts</span><span class="o">.</span><span class="n">Spec</span><span class="p">([</span><span class="n">ts</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span><span class="s2">"name"</span><span class="p">)]))</span>
+<span class="k">except</span> <span class="n">ts</span><span class="o">.</span><span class="n">ConfigError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>Plan.default: no stage fits this spec: it has no identifier (Key/Equal/Category), no measure and no field that can find candidates (Text 'name' needs block='tokens' or 'prefix')
+</code></pre></div>
+<p><code>partial</code> and <code>attach</code> are never added by <code>Plan.default</code>: whether a row may be
+only partly covered, or a side may hold copies, is a decision about your data.</p>
+<h2 id="building-a-plan-by-hand">Building a plan by hand<a class="headerlink" href="#building-a-plan-by-hand" title="Permanent link">&para;</a></h2>
+<p>The builder methods check every option and every field name against the spec
+<strong>when the plan is built</strong>, not halfway through a run:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">tallystick</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ts</span>
+
+<span class="n">spec</span> <span class="o">=</span> <span class="n">ts</span><span class="o">.</span><span class="n">Spec</span><span class="p">([</span><span class="n">ts</span><span class="o">.</span><span class="n">Key</span><span class="p">(</span><span class="s2">"ref"</span><span class="p">)])</span>
+<span class="k">for</span> <span class="n">build</span> <span class="ow">in</span> <span class="p">(</span>
+    <span class="k">lambda</span><span class="p">:</span> <span class="n">ts</span><span class="o">.</span><span class="n">Plan</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span><span class="o">.</span><span class="n">fuzzy</span><span class="p">(</span><span class="s2">"customer"</span><span class="p">),</span>
+    <span class="k">lambda</span><span class="p">:</span> <span class="n">ts</span><span class="o">.</span><span class="n">Plan</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span><span class="o">.</span><span class="n">groups</span><span class="p">(),</span>
+    <span class="k">lambda</span><span class="p">:</span> <span class="n">ts</span><span class="o">.</span><span class="n">Plan</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span><span class="o">.</span><span class="n">exact</span><span class="p">(</span><span class="n">max_pairs_per_key</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span>
+<span class="p">):</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">build</span><span class="p">()</span>
+    <span class="k">except</span> <span class="n">ts</span><span class="o">.</span><span class="n">ConfigError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>fuzzy: no field named 'customer'; fields: ['ref']
+groups needs Spec.measure (a Measure(...) to sum)
+exact max_pairs_per_key must be an integer &gt;= 1, got 0
+</code></pre></div>
+<p>Other ways to add stages:</p>
+<table>
+<thead>
+<tr>
+<th>method</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>plan.stage(name, **params)</code></td>
+<td>append a stage by name, as recipes do: <code>plan.stage("groups", max_group=12)</code></td>
+</tr>
+<tr>
+<td><code>plan.then(stage)</code></td>
+<td>append any stage object, including <a href="../../reference/extend/">custom stages</a></td>
+</tr>
+<tr>
+<td><code>plan.describe()</code></td>
+<td>the stages and their parameters, <code>[{"exact": {...}}, ...]</code></td>
+</tr>
+</tbody>
+</table>
+<p>A stage may appear more than once (<code>exact(on="number")</code> then
+<code>exact(on="email")</code>).</p>
+<p>A plan <strong>without stages</strong> is allowed: it links only what you fix with
+<code>must_link</code> or <code>prior</code> (see <a href="../constraints/">Constraints</a>); every other row is
+unmatched and the result's diagnostics say that the plan has no stages.</p>
+<h2 id="options-shared-by-stages">Options shared by stages<a class="headerlink" href="#options-shared-by-stages" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Field options (<code>on</code>, <code>block_on</code>, <code>use</code>, <code>relate_on</code>, <code>require</code>) take a field
+  name or a list of names; <code>"measure"</code> names the measure.</li>
+<li><code>window</code> on any stage overrides every Date/Time window <strong>for that stage</strong>:
+  days as a number, or text such as <code>"2h"</code>.</li>
+<li>In every 1:1 stage, the measure must agree (unless <code>must_agree=False</code>),
+  dates must be inside their windows, and <code>required</code> fields must pass.
+  <code>cannot_link</code> pairs are never linked.</li>
+<li>Limits (<code>max_candidates</code>, <code>max_pairs_per_key</code>, <code>max_group</code>, ...) bound the
+  work on data where many rows look alike. When a limit stops something, the
+  affected rows' <code>unmatched_reason</code> and <code>result.diagnostics</code> say which limit
+  (see <a href="../../guides/tuning/">Tuning a plan</a>).</li>
+</ul>
+<h2 id="exact">exact<a class="headerlink" href="#exact" title="Permanent link">&para;</a></h2>
+<p><code>plan.exact(on=None, *, unique_only=True, window=None, max_pairs_per_key=10_000)</code></p>
+<p>1:1 links on identifiers that are identical <strong>as written</strong> (no
+normalisation).</p>
+<table>
+<thead>
+<tr>
+<th>option</th>
+<th>default</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>on</code></td>
+<td>the first Key; without one, every Equal/Category field</td>
+<td>identifier fields that must all be identical</td>
+</tr>
+<tr>
+<td><code>unique_only</code></td>
+<td><code>True</code></td>
+<td>link only pairs that are each other's only candidate; <code>False</code> pairs ambiguous rows by their other fields and flags them for review</td>
+</tr>
+<tr>
+<td><code>window</code></td>
+<td>field windows</td>
+<td>overrides the Date/Time windows</td>
+</tr>
+<tr>
+<td><code>max_pairs_per_key</code></td>
+<td><code>10_000</code></td>
+<td>an identifier creating more pairs than this is skipped and noted</td>
+</tr>
+</tbody>
+</table>
+<h2 id="normalised">normalised<a class="headerlink" href="#normalised" title="Permanent link">&para;</a></h2>
+<p><code>plan.normalised(on=None, *, unique_only=True, use_also=True, window=None, max_pairs_per_key=10_000)</code></p>
+<p>As <code>exact</code>, on the normalised keys, then (with <code>use_also=True</code>) on each <code>also</code>
+variant of the Key. Links from a variant are <code>medium</code> confidence and their
+stage is <code>key:&lt;normaliser&gt;</code>, for example <code>key:digits_only(min_len=4)</code>.</p>
+<table>
+<thead>
+<tr>
+<th>option</th>
+<th>default</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>on</code>, <code>unique_only</code>, <code>window</code>, <code>max_pairs_per_key</code></td>
+<td>as for <code>exact</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>use_also</code></td>
+<td><code>True</code></td>
+<td>also try the <code>also</code> variants</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fuzzy">fuzzy<a class="headerlink" href="#fuzzy" title="Permanent link">&para;</a></h2>
+<p><code>plan.fuzzy(field=None, *, block_on=None, scorer=None, min_score=90.0, unique_only=True, window=None, max_candidates=200, min_margin=2.0)</code></p>
+<p>1:1 links on similar text of one field, among candidates that share
+something else.</p>
+<table>
+<thead>
+<tr>
+<th>option</th>
+<th>default</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>field</code></td>
+<td>the first Key, else the first Text</td>
+<td>the Key or Text field scored</td>
+</tr>
+<tr>
+<td><code>block_on</code></td>
+<td>see below</td>
+<td>fields whose agreement proposes candidates</td>
+</tr>
+<tr>
+<td><code>scorer</code></td>
+<td>the field's scorer</td>
+<td>overrides the field's <a href="../fields/#scorers">scorer</a></td>
+</tr>
+<tr>
+<td><code>min_score</code></td>
+<td><code>90.0</code></td>
+<td>similarity (0..100) needed</td>
+</tr>
+<tr>
+<td><code>unique_only</code></td>
+<td><code>True</code></td>
+<td>only mutual best pairs; <code>False</code> pairs greedily and flags pairs that are not mutual best</td>
+</tr>
+<tr>
+<td><code>window</code></td>
+<td>field windows</td>
+<td>overrides the Date/Time windows</td>
+</tr>
+<tr>
+<td><code>max_candidates</code></td>
+<td><code>200</code></td>
+<td>rows with more candidates on a proposing field are noted, not compared</td>
+</tr>
+<tr>
+<td><code>min_margin</code></td>
+<td><code>2.0</code></td>
+<td>a link whose runner-up is fewer similarity points behind is flagged for review</td>
+</tr>
+</tbody>
+</table>
+<p><code>block_on</code> decides which pairs are compared at all. By default: the measure
+(rows with agreeing amounts), else required Equal/Category fields, else Text
+fields with <code>block=</code>, else Key parts, else windowed dates or numbers.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tallystick</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ts</span>
+
+<span class="n">crm</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"name"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Northwind Traders"</span><span class="p">,</span> <span class="s2">"Blue Harbour Logistics"</span><span class="p">],</span> <span class="s2">"country"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"GB"</span><span class="p">,</span> <span class="s2">"NL"</span><span class="p">]})</span>
+<span class="n">erp</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"name"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Blue Harbor Logistics"</span><span class="p">,</span> <span class="s2">"Northwind Traders Ltd"</span><span class="p">],</span> <span class="s2">"country"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"NL"</span><span class="p">,</span> <span class="s2">"GB"</span><span class="p">]})</span>
+
+<span class="n">spec</span> <span class="o">=</span> <span class="n">ts</span><span class="o">.</span><span class="n">Spec</span><span class="p">([</span><span class="n">ts</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span><span class="s2">"name"</span><span class="p">,</span> <span class="n">scorer</span><span class="o">=</span><span class="s2">"token_set"</span><span class="p">),</span> <span class="n">ts</span><span class="o">.</span><span class="n">Category</span><span class="p">(</span><span class="s2">"country"</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">)])</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">ts</span><span class="o">.</span><span class="n">Plan</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span><span class="o">.</span><span class="n">fuzzy</span><span class="p">(</span><span class="s2">"name"</span><span class="p">,</span> <span class="n">block_on</span><span class="o">=</span><span class="s2">"country"</span><span class="p">,</span> <span class="n">min_score</span><span class="o">=</span><span class="mi">85</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">crm</span><span class="p">,</span> <span class="n">erp</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">link</span> <span class="ow">in</span> <span class="n">result</span><span class="o">.</span><span class="n">links</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">link</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">link</span><span class="o">.</span><span class="n">right</span><span class="p">,</span> <span class="n">link</span><span class="o">.</span><span class="n">confidence</span><span class="p">,</span> <span class="s2">"|"</span><span class="p">,</span> <span class="n">link</span><span class="o">.</span><span class="n">reason</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>(1,) -&gt; (0,) medium | name similarity 98 &gt;= 85 (token_set)
+(0,) -&gt; (1,) medium | name similarity 100 &gt;= 85 (token_set)
+</code></pre></div>
+<h2 id="groups">groups<a class="headerlink" href="#groups" title="Permanent link">&para;</a></h2>
+<p><code>plan.groups(relate_on=None, *, link="shared_token", require=None, window=None, period=None, balance="required", max_group=30, solver="auto", fast_limit=20, thorough_limit=60, max_component=120, time_limit=1.0, search_budget=30.0, complete=True, complete_min_score=80.0, chance_check=True)</code></p>
+<p>N-to-M links: rows on one or both sides that are <strong>related</strong> (they share a
+part of a key, see <a href="../fields/#tokens">Tokens</a>) and whose <strong>totals agree</strong>.
+One order shipped in three parts, one transfer settling five items, ten time
+entries billed as one line.</p>
+<table>
+<thead>
+<tr>
+<th>option</th>
+<th>default</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>relate_on</code></td>
+<td>the first Key</td>
+<td>Key fields whose parts relate rows</td>
+</tr>
+<tr>
+<td><code>link</code></td>
+<td><code>"shared_token"</code></td>
+<td><code>"shared_token"</code>: rows sharing any part relate; <code>"same_key"</code>: only rows with the same whole normalised key</td>
+</tr>
+<tr>
+<td><code>require</code></td>
+<td><code>None</code></td>
+<td>fields every pair of rows in a link must also pass (<code>"sku"</code>)</td>
+</tr>
+<tr>
+<td><code>window</code></td>
+<td>field windows</td>
+<td>largest time gap between any left row and any right row of a link</td>
+</tr>
+<tr>
+<td><code>period</code></td>
+<td><code>None</code></td>
+<td>related rows must share a calendar <code>"hour"</code>, <code>"day"</code>, <code>"week"</code>, <code>"month"</code> or <code>"year"</code> (of the first Date/Time field)</td>
+</tr>
+<tr>
+<td><code>balance</code></td>
+<td><code>"required"</code></td>
+<td><code>"required"</code>: totals must agree; <code>"report"</code>: exact 1:1 matches first, then many-to-one sets are linked even when the totals differ (the difference is on the link); <code>"off"</code>: no total check (also without a measure), unbalanced links are reviewed</td>
+</tr>
+<tr>
+<td><code>max_group</code></td>
+<td><code>30</code></td>
+<td>most rows in one link</td>
+</tr>
+<tr>
+<td><code>solver</code></td>
+<td><code>"auto"</code></td>
+<td>how the combinations of a related set are searched: <code>"fast"</code> tries every combination of small sets, <code>"thorough"</code> handles larger sets, <code>"auto"</code> chooses per set (sets of up to 40 rows are searched exactly)</td>
+</tr>
+<tr>
+<td><code>fast_limit</code></td>
+<td><code>20</code></td>
+<td>largest set searched with <code>"fast"</code> (at most 24)</td>
+</tr>
+<tr>
+<td><code>thorough_limit</code></td>
+<td><code>60</code></td>
+<td>largest set searched with <code>"thorough"</code></td>
+</tr>
+<tr>
+<td><code>max_component</code></td>
+<td><code>120</code></td>
+<td>a related set larger than this is not searched; its rows are noted</td>
+</tr>
+<tr>
+<td><code>time_limit</code></td>
+<td><code>1.0</code></td>
+<td>seconds per related set</td>
+</tr>
+<tr>
+<td><code>search_budget</code></td>
+<td><code>30.0</code></td>
+<td>seconds for all sets of the stage</td>
+</tr>
+<tr>
+<td><code>complete</code></td>
+<td><code>True</code></td>
+<td>complete a nearly balancing set with one more open row whose value closes the gap and whose reference is similar</td>
+</tr>
+<tr>
+<td><code>complete_min_score</code></td>
+<td><code>80.0</code></td>
+<td>similarity that completing row's reference must reach</td>
+</tr>
+<tr>
+<td><code>chance_check</code></td>
+<td><code>True</code></td>
+<td>guard against accidental balances: when many selections of the related rows would balance by chance alone, a selection found inside them is linked <code>low</code> and reviewed, or not linked, and very large such sets are not searched (their rows are noted). <code>False</code> links any balanced selection, for data where coincidences cannot happen</td>
+</tr>
+</tbody>
+</table>
+<p>Needs a Key to relate rows, and a measure unless
+<code>balance="off"</code>. How many rows one key part may relate before it counts as
+too common is <code>Key(tokens=ts.Tokens(max_rows=...))</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tallystick</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ts</span>
+
+<span class="n">invoices</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"ref"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"INV-2025-0043"</span><span class="p">,</span> <span class="s2">"INV-2025-0044"</span><span class="p">,</span> <span class="s2">"INV-2025-0050"</span><span class="p">],</span>
+                         <span class="s2">"amount"</span><span class="p">:</span> <span class="p">[</span><span class="mf">300.00</span><span class="p">,</span> <span class="mf">45.90</span><span class="p">,</span> <span class="mf">120.00</span><span class="p">]})</span>
+<span class="n">transfers</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"ref"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"2025-0043 and 2025-0044"</span><span class="p">,</span> <span class="s2">"INV-2025-0050 part 1"</span><span class="p">,</span>
+                                  <span class="s2">"INV-2025-0050 part 2"</span><span class="p">],</span>
+                          <span class="s2">"amount"</span><span class="p">:</span> <span class="p">[</span><span class="mf">345.90</span><span class="p">,</span> <span class="mf">100.00</span><span class="p">,</span> <span class="mf">20.00</span><span class="p">]})</span>
+
+<span class="n">spec</span> <span class="o">=</span> <span class="n">ts</span><span class="o">.</span><span class="n">Spec</span><span class="p">([</span><span class="n">ts</span><span class="o">.</span><span class="n">Key</span><span class="p">(</span><span class="s2">"ref"</span><span class="p">)],</span> <span class="n">measure</span><span class="o">=</span><span class="n">ts</span><span class="o">.</span><span class="n">Measure</span><span class="p">(</span><span class="s2">"amount"</span><span class="p">))</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">ts</span><span class="o">.</span><span class="n">Plan</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span><span class="o">.</span><span class="n">groups</span><span class="p">()</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">invoices</span><span class="p">,</span> <span class="n">transfers</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">link</span> <span class="ow">in</span> <span class="n">result</span><span class="o">.</span><span class="n">links</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">link</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">link</span><span class="o">.</span><span class="n">right</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">link</span><span class="o">.</span><span class="n">left_total</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> vs </span><span class="si">{</span><span class="n">link</span><span class="o">.</span><span class="n">right_total</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>(0, 1) -&gt; (0,) 345.90 vs 345.90
+(2,) -&gt; (1, 2) 120.00 vs 120.00
+</code></pre></div>
+<p>How groups are formed:</p>
+<ul>
+<li>Every link holds rows that are related among themselves, and <strong>every pair</strong>
+  of a left and a right row in it passes the <code>required</code> fields, <code>cannot_link</code>,
+  the date windows, <code>require</code> and <code>period</code>.</li>
+<li>Exact 1:1 matches inside a related set are taken first; the rest is split
+  into the <strong>smallest</strong> selections whose totals agree. When several
+  selections would balance equally well, the choice is linked with <strong>low</strong>
+  confidence and flagged for review, with the reason.</li>
+<li><strong>Confidence</strong> follows the evidence: <code>high</code> is possible when every row shares
+  a whole reference with the group; rows sharing only part of a reference give
+  at most <code>medium</code>; a part much shorter than the references (<code>2024</code> in
+  <code>INV 2024 001</code>) gives <code>low</code> and review.</li>
+<li>Group links carry per-field evidence: the worst pair of each field (largest
+  date gap, lowest key similarity).</li>
+</ul>
+<p>Related by a <strong>reference-like key</strong> (invoice numbers, order numbers), a group
+is the set of rows that belong together. When many rows share only a <strong>broad
+key</strong> (a customer number on every invoice and payment of that customer), sums
+alone often cannot prove which payment paid which invoice: such choices come
+out ambiguous and reviewed. Relate on the most specific identifier you have,
+and use <code>period=</code> or <code>window=</code> to keep related sets small.</p>
+<h2 id="reversals">reversals<a class="headerlink" href="#reversals" title="Permanent link">&para;</a></h2>
+<p><code>plan.reversals(on=None, *, require_key=True, window=None, unique_only=True, max_candidates=50)</code></p>
+<p>Pairs on the <strong>same side</strong> whose measures cancel out (100.00 and −100.00): a
+posting and its correction. Needs a signed measure (<code>Measure(signed=False)</code>
+raises <code>ConfigError</code>).</p>
+<table>
+<thead>
+<tr>
+<th>option</th>
+<th>default</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>on</code></td>
+<td>the first Key</td>
+<td>Key fields whose normalised keys must be equal</td>
+</tr>
+<tr>
+<td><code>require_key</code></td>
+<td><code>True</code></td>
+<td><code>False</code> also pairs rows on the measure alone (flagged for review)</td>
+</tr>
+<tr>
+<td><code>window</code></td>
+<td>field windows</td>
+<td>overrides the Date/Time windows</td>
+</tr>
+<tr>
+<td><code>unique_only</code></td>
+<td><code>True</code></td>
+<td>only pairs without competitors; <code>False</code> also pairs ambiguous rows, flagged</td>
+</tr>
+<tr>
+<td><code>max_candidates</code></td>
+<td><code>50</code></td>
+<td>rows with more candidate partners are noted as ambiguous</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tallystick</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ts</span>
+
+<span class="n">ledger</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"ref"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"INV-7"</span><span class="p">,</span> <span class="s2">"INV-8"</span><span class="p">,</span> <span class="s2">"INV-8"</span><span class="p">],</span> <span class="s2">"amount"</span><span class="p">:</span> <span class="p">[</span><span class="mf">50.0</span><span class="p">,</span> <span class="mf">80.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">80.0</span><span class="p">]})</span>
+<span class="n">bank</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"ref"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"INV-7"</span><span class="p">],</span> <span class="s2">"amount"</span><span class="p">:</span> <span class="p">[</span><span class="mf">50.0</span><span class="p">]})</span>
+
+<span class="n">spec</span> <span class="o">=</span> <span class="n">ts</span><span class="o">.</span><span class="n">Spec</span><span class="p">([</span><span class="n">ts</span><span class="o">.</span><span class="n">Key</span><span class="p">(</span><span class="s2">"ref"</span><span class="p">)],</span> <span class="n">measure</span><span class="o">=</span><span class="n">ts</span><span class="o">.</span><span class="n">Measure</span><span class="p">(</span><span class="s2">"amount"</span><span class="p">))</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">ts</span><span class="o">.</span><span class="n">Plan</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span><span class="o">.</span><span class="n">exact</span><span class="p">()</span><span class="o">.</span><span class="n">reversals</span><span class="p">()</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">ledger</span><span class="p">,</span> <span class="n">bank</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">link</span> <span class="ow">in</span> <span class="n">result</span><span class="o">.</span><span class="n">links</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">link</span><span class="o">.</span><span class="n">kind</span><span class="p">,</span> <span class="n">link</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="n">link</span><span class="o">.</span><span class="n">right</span><span class="p">,</span> <span class="s2">"|"</span><span class="p">,</span> <span class="n">link</span><span class="o">.</span><span class="n">reason</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>one_to_one (0,) (0,) | identical ref and agreeing measure
+reversal (2, 1) () | posting and reversal on the left side (80.00 / -80.00, same reference)
+</code></pre></div>
+<h2 id="partial">partial<a class="headerlink" href="#partial" title="Permanent link">&para;</a></h2>
+<p><code>plan.partial(relate_on=None, *, link="shared_token", require=None, window=None, period=None, covered_side="right", max_rows=6, min_coverage=0.0, unique_only=True, solver="auto", fast_limit=20, thorough_limit=60, time_limit=1.0, search_budget=30.0)</code></p>
+<p>One row of the covering side linked to related rows of the other side that
+cover <strong>part</strong> of it. <code>link.residual</code> is the open remainder: 10 ordered,
+4 + 3 shipped, residual 3. Needs a measure and a Key.</p>
+<table>
+<thead>
+<tr>
+<th>option</th>
+<th>default</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>covered_side</code></td>
+<td><code>"right"</code></td>
+<td>the side whose rows cover a part: <code>"right"</code> means one left row is covered by right rows</td>
+</tr>
+<tr>
+<td><code>max_rows</code></td>
+<td><code>6</code></td>
+<td>most covered rows in one link</td>
+</tr>
+<tr>
+<td><code>min_coverage</code></td>
+<td><code>0.0</code></td>
+<td>covered share (0..1) below which the link is flagged for review</td>
+</tr>
+<tr>
+<td><code>unique_only</code></td>
+<td><code>True</code></td>
+<td>covered rows related to several covering rows are only noted; <code>False</code> gives them to the first covering row</td>
+</tr>
+<tr>
+<td><code>relate_on</code>, <code>link</code>, <code>require</code>, <code>window</code>, <code>period</code></td>
+<td></td>
+<td>as for <code>groups</code></td>
+</tr>
+<tr>
+<td><code>solver</code>, <code>fast_limit</code>, <code>thorough_limit</code>, <code>time_limit</code>, <code>search_budget</code></td>
+<td></td>
+<td>as for <code>groups</code></td>
+</tr>
+</tbody>
+</table>
+<p>A cover that turns out complete is an ordinary 1:1 or group link, not a
+partial one. Partial links carry per-field evidence like groups; <code>must_link</code>
+and <code>prior</code> keep their open remainder. Put <code>partial</code> after <code>groups</code>. The guide
+<a href="../../guides/orders-shipments/">Orders vs partial shipments</a> shows it end to
+end.</p>
+<h2 id="assign">assign<a class="headerlink" href="#assign" title="Permanent link">&para;</a></h2>
+<p><code>plan.assign(*, block_on=None, use=None, weights=None, unmatched_cost=150.0, bands=None, min_margin=None, max_candidates=200, max_cells=250_000, window=None)</code></p>
+<p>The best overall 1:1 pairing of what is left: among the candidate pairs it
+chooses the set of links with the lowest total cost, where a pair costs
+<code>weight × distance</code> summed over the compared fields, and leaving a row open
+costs <code>unmatched_cost</code>.</p>
+<table>
+<thead>
+<tr>
+<th>option</th>
+<th>default</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>block_on</code></td>
+<td>as for <code>fuzzy</code></td>
+<td>fields proposing candidates</td>
+</tr>
+<tr>
+<td><code>use</code></td>
+<td>every field and the measure</td>
+<td>fields priced in the cost</td>
+</tr>
+<tr>
+<td><code>weights</code></td>
+<td>the fields' <code>weight</code></td>
+<td>per field name (<code>"measure"</code> for the measure), the cost of one unit of distance</td>
+</tr>
+<tr>
+<td><code>unmatched_cost</code></td>
+<td><code>150.0</code></td>
+<td>the price of leaving a row unmatched; a pair costing this much or more is never linked</td>
+</tr>
+<tr>
+<td><code>bands</code></td>
+<td>derived from <code>unmatched_cost</code></td>
+<td>cost limits <code>(high, medium)</code> of the confidence bands</td>
+</tr>
+<tr>
+<td><code>min_margin</code></td>
+<td>derived</td>
+<td>a link whose best credible alternative costs less than this much more is flagged for review</td>
+</tr>
+<tr>
+<td><code>max_candidates</code></td>
+<td><code>200</code></td>
+<td>rows with more candidates on a proposing field are noted, not compared</td>
+</tr>
+<tr>
+<td><code>max_cells</code></td>
+<td><code>250_000</code></td>
+<td>larger blocks are paired greedily and their links flagged</td>
+</tr>
+<tr>
+<td><code>window</code></td>
+<td>field windows</td>
+<td>overrides the Date/Time windows</td>
+</tr>
+</tbody>
+</table>
+<p>How the cost of a pair is put together (with the default weights):</p>
+<table>
+<thead>
+<tr>
+<th>field</th>
+<th>distance</th>
+<th>weight</th>
+<th>cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Key / Text</td>
+<td>100 − similarity</td>
+<td>2.5</td>
+<td>10 points lost cost 25</td>
+</tr>
+<tr>
+<td>Date / Time</td>
+<td>days apart</td>
+<td>0.5</td>
+<td>4 days cost 2</td>
+</tr>
+<tr>
+<td>Number / measure</td>
+<td>absolute gap</td>
+<td>10</td>
+<td>1.20 apart costs 12</td>
+</tr>
+<tr>
+<td>Category / Equal</td>
+<td>0 or 1</td>
+<td>50 / 100</td>
+<td>a mismatch costs 50 / 100</td>
+</tr>
+</tbody>
+</table>
+<p>A link made by <code>assign</code> is rated <code>high</code> only when an <strong>identifying</strong> field
+agrees (a Key, Category or Equal field present on both rows and passing, or a
+Text field with a similarity of at least 90, or its <code>min_score</code> if higher). A
+link paired on closeness alone (measure and date) is at most <code>medium</code> and
+flagged; a link whose Key values are present on both rows but differ is <code>low</code>
+and flagged.</p>
+<h2 id="attach">attach<a class="headerlink" href="#attach" title="Permanent link">&para;</a></h2>
+<p><code>plan.attach(side="right", *, block_on=None, use=None, weights=None, max_cost=150.0, max_gap=None, min_margin=None, max_copies=10, max_candidates=200, window=None)</code></p>
+<p>Joins open rows of <code>side</code> that are near-duplicate <strong>copies</strong> of an already
+linked row to that row's link (the link becomes a <code>group</code> with stage
+<code>attach</code>, keeping its original reason). A copy joins only when the link's
+other row is its clearly best candidate. Put it after the 1:1 stages.</p>
+<table>
+<thead>
+<tr>
+<th>option</th>
+<th>default</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>side</code></td>
+<td><code>"right"</code></td>
+<td>the side holding the copies</td>
+</tr>
+<tr>
+<td><code>block_on</code>, <code>use</code>, <code>weights</code></td>
+<td>as for <code>assign</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>max_cost</code></td>
+<td><code>150.0</code></td>
+<td>pairs costing this much or more are never attached</td>
+</tr>
+<tr>
+<td><code>max_gap</code></td>
+<td><code>max_cost / 5</code></td>
+<td>most extra cost of a copy over the row already linked</td>
+</tr>
+<tr>
+<td><code>min_margin</code></td>
+<td><code>max_cost / 10</code></td>
+<td>a copy whose next-best candidate costs less than this much more makes the link <code>low</code> confidence and reviewed</td>
+</tr>
+<tr>
+<td><code>max_copies</code></td>
+<td><code>10</code></td>
+<td>most copies attached to one link</td>
+</tr>
+<tr>
+<td><code>max_candidates</code></td>
+<td><code>200</code></td>
+<td>rows with more candidates on a proposing field are noted, not compared</td>
+</tr>
+<tr>
+<td><code>window</code></td>
+<td>field windows</td>
+<td>overrides the Date/Time windows</td>
+</tr>
+</tbody>
+</table>
+<p>The guide <a href="../../guides/customers/">Customers across two systems</a> uses it.</p>
+<h2 id="fallback">fallback<a class="headerlink" href="#fallback" title="Permanent link">&para;</a></h2>
+<p><code>plan.fallback(on=None, *, unique_only=True, window=None, max_candidates=200)</code></p>
+<p>The last resort: 1:1 links on the <code>on</code> fields alone (default: the measure),
+always <code>low</code> confidence and flagged for review.</p>
+<table>
+<thead>
+<tr>
+<th>option</th>
+<th>default</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>on</code></td>
+<td>the measure</td>
+<td>fields that must agree</td>
+</tr>
+<tr>
+<td><code>unique_only</code></td>
+<td><code>True</code></td>
+<td>only pairs that are each other's only candidate; <code>False</code> pairs the rest greedily by the other fields</td>
+</tr>
+<tr>
+<td><code>window</code></td>
+<td>field windows</td>
+<td>overrides the Date/Time windows</td>
+</tr>
+<tr>
+<td><code>max_candidates</code></td>
+<td><code>200</code></td>
+<td>rows with more candidates are noted, not compared</td>
+</tr>
+</tbody>
+</table>
+<h2 id="stages-as-objects">Stages as objects<a class="headerlink" href="#stages-as-objects" title="Permanent link">&para;</a></h2>
+<p>Each builder method appends a stage object; the classes are in <code>ts.STAGES</code>.
+Stages are immutable, hashable and comparable, and round-trip through plain
+data, which is how <a href="../../reference/recipe/">recipes</a> store them:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">tallystick</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ts</span>
+
+<span class="n">Groups</span> <span class="o">=</span> <span class="n">ts</span><span class="o">.</span><span class="n">STAGES</span><span class="p">[</span><span class="s2">"groups"</span><span class="p">]</span>
+<span class="n">stage</span> <span class="o">=</span> <span class="n">Groups</span><span class="o">.</span><span class="n">from_params</span><span class="p">({</span><span class="s2">"max_group"</span><span class="p">:</span> <span class="mi">12</span><span class="p">,</span> <span class="s2">"period"</span><span class="p">:</span> <span class="s2">"month"</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">stage</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">Groups</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">stage</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span> <span class="o">==</span> <span class="n">stage</span><span class="p">)</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">Groups</span><span class="o">.</span><span class="n">from_params</span><span class="p">({</span><span class="s2">"max_groups"</span><span class="p">:</span> <span class="mi">12</span><span class="p">})</span>
+<span class="k">except</span> <span class="n">ts</span><span class="o">.</span><span class="n">ConfigError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>{'groups': {'relate_on': None, 'link': 'shared_token', 'require': None, 'window': None, 'period': 'month', 'balance': 'required', 'max_group': 12, 'solver': 'auto', 'fast_limit': 20, 'thorough_limit': 60, 'max_component': 120, 'time_limit': 1.0, 'search_budget': 30.0, 'complete': True, 'complete_min_score': 80.0, 'chance_check': True}}
+True
+stage 'groups': unknown option(s) ['max_groups']; allowed: ['balance', 'chance_check', 'complete', 'complete_min_score', 'fast_limit', 'link', 'max_component', 'max_group', 'period', 'relate_on', 'require', 'search_budget', 'solver', 'thorough_limit', 'time_limit', 'window']
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright (c) 2026 Jasmin Guberinic. Free to use, not open source.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
