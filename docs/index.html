@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Explainable two-sided record matching.">
+        <meta name="description" content="Explainable matching for any two sets of records.">
       
       
       
@@ -410,14 +410,14 @@
   
   
     <li class="md-nav__item">
-      <a href="use-cases/bank-reconciliation/" class="md-nav__link">
+      <a href="use-cases/product-catalogs/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Bank reconciliation
+    Products across two catalogs
   
 
     
@@ -438,14 +438,42 @@
   
   
     <li class="md-nav__item">
-      <a href="use-cases/invoice-payment-matching/" class="md-nav__link">
+      <a href="use-cases/time-series-alignment/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Payments to invoices
+    Readings from two sensors or logs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="use-cases/parts-that-add-up/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parts that add up
   
 
     
@@ -955,7 +983,7 @@
   <span class="md-ellipsis">
     
   
-    Ledger vs bank statement from files
+    Reading messy files
   
 
     
@@ -1588,14 +1616,12 @@
 
 
 <h1 id="tallystick">tallystick<a class="headerlink" href="#tallystick" title="Permanent link">&para;</a></h1>
-<p><strong>A result you can sign off: every row accounted for exactly once, totals
-that bridge to the cent, and the uncertain links concentrated in a review
-queue with reasons.</strong></p>
-<p>You have two tables that describe the same things from two points of view: a
-customer list in two systems, a table and its migrated copy, order lines and
-the shipments that deliver them, log events and the records they belong to,
-open items and the transfers that settle them. tallystick is like a join that
-adds up and explains itself: it tells you, row by row, what corresponds to
+<p><strong>Explainable matching for any two sets of records: what corresponds to
+what, why, how sure it is, and what is left over.</strong></p>
+<p>You have two tables that describe the same things from two points of view:
+products in two catalogs, readings from two sensors, a table and its migrated
+copy, records in two systems, parts and the whole they add up to. tallystick
+is like a join that tolerates differences and explains itself: it tells you, row by row, what corresponds to
 what, why, how sure it is, and what is left over.</p>
 <ul>
 <li><strong>1:1 links</strong>, <strong>groups</strong> (several rows on one or both sides whose totals
@@ -1626,7 +1652,7 @@ what, why, how sure it is, and what is left over.</p>
 </tr>
 <tr>
 <td>solve a problem like yours</td>
-<td>the guides: <a href="guides/customers/">customers</a>, <a href="guides/migration/">migration</a>, <a href="guides/orders-shipments/">orders and shipments</a>, <a href="guides/events-records/">events and records</a>, <a href="guides/ledger-bank/">ledger and bank files</a></td>
+<td>the guides: <a href="guides/customers/">customers</a>, <a href="guides/migration/">migration</a>, <a href="guides/orders-shipments/">orders and shipments</a>, <a href="guides/events-records/">events and records</a>, <a href="guides/ledger-bank/">messy files</a></td>
 </tr>
 <tr>
 <td>understand a result</td>

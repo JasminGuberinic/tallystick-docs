@@ -129,15 +129,19 @@
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>
-         <loc>https://jasminguberinic.github.io/tallystick-docs/use-cases/bank-reconciliation/</loc>
-         <lastmod>2026-12-21</lastmod>
-    </url>
-    <url>
          <loc>https://jasminguberinic.github.io/tallystick-docs/use-cases/data-migration-validation/</loc>
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>
-         <loc>https://jasminguberinic.github.io/tallystick-docs/use-cases/invoice-payment-matching/</loc>
+         <loc>https://jasminguberinic.github.io/tallystick-docs/use-cases/parts-that-add-up/</loc>
+         <lastmod>2026-12-21</lastmod>
+    </url>
+    <url>
+         <loc>https://jasminguberinic.github.io/tallystick-docs/use-cases/product-catalogs/</loc>
+         <lastmod>2026-12-21</lastmod>
+    </url>
+    <url>
+         <loc>https://jasminguberinic.github.io/tallystick-docs/use-cases/time-series-alignment/</loc>
          <lastmod>2026-12-21</lastmod>
     </url>
 </urlset>

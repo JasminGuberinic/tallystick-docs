@@ -6,17 +6,17 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Explainable two-sided record matching.">
+        <meta name="description" content="Explainable matching for any two sets of records.">
       
       
       
-        <link rel="canonical" href="https://jasminguberinic.github.io/tallystick-docs/use-cases/bank-reconciliation/">
+        <link rel="canonical" href="https://jasminguberinic.github.io/tallystick-docs/use-cases/product-catalogs/">
       
       
         <link rel="prev" href="../../getting-started/">
       
       
-        <link rel="next" href="../invoice-payment-matching/">
+        <link rel="next" href="../time-series-alignment/">
       
       
         
@@ -27,7 +27,7 @@
     
     
       
-        <title>Bank reconciliation - tallystick</title>
+        <title>Products across two catalogs - tallystick</title>
       
     
     
@@ -70,7 +70,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#bank-reconciliation-in-python-match-a-bank-statement-to-the-ledger" class="md-skip">
+        <a href="#match-the-same-products-across-two-catalogs" class="md-skip">
           Skip to content
         </a>
       
@@ -106,7 +106,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Bank reconciliation
+              Products across two catalogs
             
           </span>
         </div>
@@ -350,7 +350,7 @@
   <span class="md-ellipsis">
     
   
-    Bank reconciliation
+    Products across two catalogs
   
 
     
@@ -372,14 +372,42 @@
   
   
     <li class="md-nav__item">
-      <a href="../invoice-payment-matching/" class="md-nav__link">
+      <a href="../time-series-alignment/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Payments to invoices
+    Readings from two sensors or logs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../parts-that-add-up/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parts that add up
   
 
     
@@ -889,7 +917,7 @@
   <span class="md-ellipsis">
     
   
-    Ledger vs bank statement from files
+    Reading messy files
   
 
     
@@ -1480,55 +1508,54 @@
   
 
 
-<h1 id="bank-reconciliation-in-python-match-a-bank-statement-to-the-ledger">Bank reconciliation in Python: match a bank statement to the ledger<a class="headerlink" href="#bank-reconciliation-in-python-match-a-bank-statement-to-the-ledger" title="Permanent link">&para;</a></h1>
-<p>Reconciling a bank statement against a ledger by hand, or with <code>pandas.merge</code>,
-breaks on the cases that matter: references written differently on each side,
-one transfer that pays several invoices, a payment split in two, a bank fee
-nobody booked. tallystick matches the two tables and gives every link and
-every leftover row a <strong>reason</strong>.</p>
+<h1 id="match-the-same-products-across-two-catalogs">Match the same products across two catalogs<a class="headerlink" href="#match-the-same-products-across-two-catalogs" title="Permanent link">&para;</a></h1>
+<p>Two shops, suppliers or systems list the same products under different
+names: other word order, other units, other capitalisation, slightly
+different prices. tallystick pairs them one to one, explains each pair, and
+flags the pairs it is unsure about instead of guessing.</p>
 <div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>tallystick
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">tallystick</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ts</span>
 
-<span class="n">ledger</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
-    <span class="s2">"reference"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"INV-2025-0041"</span><span class="p">,</span> <span class="s2">"INV-2025-0042"</span><span class="p">,</span> <span class="s2">"INV-2025-0043"</span><span class="p">,</span> <span class="s2">"INV-2025-0044"</span><span class="p">,</span> <span class="s2">"INV-2025-0045"</span><span class="p">],</span>
-    <span class="s2">"amount"</span><span class="p">:</span> <span class="p">[</span><span class="mf">120.00</span><span class="p">,</span> <span class="mf">980.50</span><span class="p">,</span> <span class="mf">300.00</span><span class="p">,</span> <span class="mf">45.90</span><span class="p">,</span> <span class="mf">1200.00</span><span class="p">],</span>
-    <span class="s2">"date"</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">([</span><span class="s2">"2025-01-03"</span><span class="p">,</span> <span class="s2">"2025-01-05"</span><span class="p">,</span> <span class="s2">"2025-01-06"</span><span class="p">,</span> <span class="s2">"2025-01-06"</span><span class="p">,</span> <span class="s2">"2025-01-08"</span><span class="p">]),</span>
+<span class="n">shop_a</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">"name"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Acme Steel Water Bottle 750 ml"</span><span class="p">,</span> <span class="s2">"Nordic Wool Socks, size 42"</span><span class="p">,</span> <span class="s2">"Trail Headlamp 300 lm"</span><span class="p">,</span> <span class="s2">"Ceramic Mug Blue"</span><span class="p">],</span>
+    <span class="s2">"brand"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Acme"</span><span class="p">,</span> <span class="s2">"Nordic"</span><span class="p">,</span> <span class="s2">"Lumo"</span><span class="p">,</span> <span class="s2">"Casa"</span><span class="p">],</span>
+    <span class="s2">"price"</span><span class="p">:</span> <span class="p">[</span><span class="mf">24.90</span><span class="p">,</span> <span class="mf">12.50</span><span class="p">,</span> <span class="mf">39.00</span><span class="p">,</span> <span class="mf">8.00</span><span class="p">],</span>
 <span class="p">})</span>
-<span class="n">bank</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
-    <span class="s2">"reference"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"INV-2025-0041"</span><span class="p">,</span> <span class="s2">"inv 2025/42"</span><span class="p">,</span> <span class="s2">"2025-0043 and 2025-0044"</span><span class="p">,</span> <span class="s2">"INV-2025-0045 part 1"</span><span class="p">,</span> <span class="s2">"card fee"</span><span class="p">],</span>
-    <span class="s2">"amount"</span><span class="p">:</span> <span class="p">[</span><span class="mf">120.00</span><span class="p">,</span> <span class="mf">980.50</span><span class="p">,</span> <span class="mf">345.90</span><span class="p">,</span> <span class="mf">700.00</span><span class="p">,</span> <span class="mf">4.50</span><span class="p">],</span>
-    <span class="s2">"date"</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">([</span><span class="s2">"2025-01-04"</span><span class="p">,</span> <span class="s2">"2025-01-09"</span><span class="p">,</span> <span class="s2">"2025-01-10"</span><span class="p">,</span> <span class="s2">"2025-01-11"</span><span class="p">,</span> <span class="s2">"2025-01-12"</span><span class="p">]),</span>
+<span class="n">shop_b</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">"title"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"ACME water bottle steel 0.75l"</span><span class="p">,</span> <span class="s2">"Headlamp Trail 300lm"</span><span class="p">,</span> <span class="s2">"Wool socks Nordic 42"</span><span class="p">,</span> <span class="s2">"Glass Mug Green"</span><span class="p">],</span>
+    <span class="s2">"maker"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"acme"</span><span class="p">,</span> <span class="s2">"LUMO"</span><span class="p">,</span> <span class="s2">"nordic"</span><span class="p">,</span> <span class="s2">"Casa"</span><span class="p">],</span>
+    <span class="s2">"price"</span><span class="p">:</span> <span class="p">[</span><span class="mf">25.50</span><span class="p">,</span> <span class="mf">37.90</span><span class="p">,</span> <span class="mf">12.50</span><span class="p">,</span> <span class="mf">7.50</span><span class="p">],</span>
 <span class="p">})</span>
 
-<span class="n">spec</span> <span class="o">=</span> <span class="n">ts</span><span class="o">.</span><span class="n">Spec</span><span class="p">(</span>
-    <span class="p">[</span><span class="n">ts</span><span class="o">.</span><span class="n">Key</span><span class="p">(</span><span class="s2">"reference"</span><span class="p">,</span> <span class="n">also</span><span class="o">=</span><span class="p">[</span><span class="n">ts</span><span class="o">.</span><span class="n">digits_only</span><span class="p">(</span><span class="n">min_len</span><span class="o">=</span><span class="mi">4</span><span class="p">)]),</span> <span class="n">ts</span><span class="o">.</span><span class="n">Date</span><span class="p">(</span><span class="s2">"date"</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="mi">10</span><span class="p">)],</span>
-    <span class="n">measure</span><span class="o">=</span><span class="n">ts</span><span class="o">.</span><span class="n">Measure</span><span class="p">(</span><span class="s2">"amount"</span><span class="p">,</span> <span class="n">tolerance</span><span class="o">=</span><span class="mf">0.01</span><span class="p">),</span>
-<span class="p">)</span>
-<span class="n">result</span> <span class="o">=</span> <span class="n">ts</span><span class="o">.</span><span class="n">Plan</span><span class="o">.</span><span class="n">default</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">ledger</span><span class="p">,</span> <span class="n">bank</span><span class="p">)</span>
+<span class="n">spec</span> <span class="o">=</span> <span class="n">ts</span><span class="o">.</span><span class="n">Spec</span><span class="p">([</span>
+    <span class="n">ts</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"product"</span><span class="p">,</span> <span class="n">left</span><span class="o">=</span><span class="s2">"name"</span><span class="p">,</span> <span class="n">right</span><span class="o">=</span><span class="s2">"title"</span><span class="p">,</span> <span class="n">min_score</span><span class="o">=</span><span class="mi">60</span><span class="p">),</span>
+    <span class="n">ts</span><span class="o">.</span><span class="n">Category</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"maker"</span><span class="p">,</span> <span class="n">left</span><span class="o">=</span><span class="s2">"brand"</span><span class="p">,</span> <span class="n">right</span><span class="o">=</span><span class="s2">"maker"</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+    <span class="n">ts</span><span class="o">.</span><span class="n">Number</span><span class="p">(</span><span class="s2">"price"</span><span class="p">,</span> <span class="n">relative</span><span class="o">=</span><span class="mf">0.10</span><span class="p">),</span>
+<span class="p">])</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">ts</span><span class="o">.</span><span class="n">Plan</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span><span class="o">.</span><span class="n">assign</span><span class="p">()</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">shop_a</span><span class="p">,</span> <span class="n">shop_b</span><span class="p">)</span>
 
 <span class="k">for</span> <span class="n">link</span> <span class="ow">in</span> <span class="n">result</span><span class="o">.</span><span class="n">links</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">link</span><span class="o">.</span><span class="n">kind</span><span class="p">,</span> <span class="n">link</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">link</span><span class="o">.</span><span class="n">right</span><span class="p">,</span> <span class="s2">"|"</span><span class="p">,</span> <span class="n">link</span><span class="o">.</span><span class="n">reason</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">unmatched_right</span><span class="p">[[</span><span class="s2">"reference"</span><span class="p">,</span> <span class="s2">"amount"</span><span class="p">,</span> <span class="s2">"unmatched_reason"</span><span class="p">]])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">link</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">link</span><span class="o">.</span><span class="n">right</span><span class="p">,</span> <span class="n">link</span><span class="o">.</span><span class="n">confidence</span><span class="p">,</span> <span class="s2">"|"</span><span class="p">,</span> <span class="n">link</span><span class="o">.</span><span class="n">reason</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">unmatched_left</span><span class="p">[[</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"unmatched_reason"</span><span class="p">]])</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>one_to_one (0,) -&gt; (0,) | identical reference and agreeing measure
-one_to_one (1,) -&gt; (1,) | reference similarity 90 &gt;= 90 (token_sort) and agreeing measure
-group (2, 3) -&gt; (2,) | all related rows balance (shared reference parts: 2025-43, 2025-44, 20250043); totals 345.90 vs 345.90
+<div class="highlight"><pre><span></span><code>(0,) -&gt; (0,) high | best overall pairing (cost 35.7 &lt; unmatched_cost 150; 3 of 3 compared fields agree)
+(3,) -&gt; (3,) low | best overall pairing (cost 142.1 &lt; unmatched_cost 150; 2 of 3 compared fields agree)
+(1,) -&gt; (2,) high | best overall pairing (cost 27.8 &lt; unmatched_cost 150; 3 of 3 compared fields agree)
+(2,) -&gt; (1,) high | best overall pairing (cost 41.5 &lt; unmatched_cost 150; 3 of 3 compared fields agree)
 </code></pre></div>
-<p>What happened:</p>
 <ul>
-<li><code>INV-2025-0042</code> and <code>inv 2025/42</code> are linked: the reference is read as the same one.</li>
-<li>One transfer of 345.90 settles <strong>two</strong> invoices (300.00 + 45.90): a balanced group.</li>
-<li>The partial payment of 700.00 against a 1,200.00 invoice and the card fee stay
-  <strong>unmatched</strong>, each with the reason, instead of being forced onto something.</li>
+<li><code>assign</code> pairs the two lists <strong>globally</strong>: each product is used at most once,
+  and the pairing is the best for the whole list, not first come, first served.</li>
+<li>The maker must agree (<code>required=True</code>); the name is compared as words in any
+  order; prices may differ by up to 10 %.</li>
+<li><em>Ceramic Mug Blue</em> and <em>Glass Mug Green</em> share maker and price but not the
+  name: the pair is made with <strong>low</strong> confidence and lands in
+  <code>result.review</code>, so a person decides.</li>
 </ul>
-<p>Totals bridge to the cent with <code>result.summary()</code>, and <code>ts.to_excel(result, "review.xlsx")</code>
-writes a workbook with the links, the review queue and every row.</p>
-<p><strong>Bank exports are messy files?</strong> <code>ts.io</code> reads workbooks with title blocks,
-separate debit/credit columns, decimal commas and totals lines; see
-<a href="../../guides/ledger-bank/">Ledger vs bank statement from files</a>.</p>
-<p><a href="https://colab.research.google.com/github/JasminGuberinic/tallystick-docs/blob/main/notebooks/bank_reconciliation.ipynb"><img alt="Open in Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a></p>
+<p><code>link.evidence</code> holds the score of every field; <code>result.explain(link.id)</code>
+tells the whole story of one pair.</p>
 
 
 

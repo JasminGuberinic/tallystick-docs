@@ -1,12 +1,12 @@
 # tallystick
 
-**Explainable two-sided record matching for Python.** Give it two tables that
-describe the same things (a bank statement and a ledger, invoices and
-payments, a table and its migrated copy, orders and shipments, customers in
-two systems) and it tells you, row by row, what corresponds to what, **why**,
-how sure it is, and what is left over.
+**Explainable matching for any two sets of records, in Python.** Give it two
+tables that describe the same things (products in two catalogs, readings from
+two sensors, a table and its migrated copy, records in two systems, parts and
+the whole they add up to) and it tells you, row by row, what corresponds to
+what, **why**, how sure it is, and what is left over.
 
-- **1:1 links**, **N-to-M groups** whose amounts balance within a tolerance,
+- **1:1 links**, **N-to-M groups** whose totals agree within a tolerance,
   **partial links** with the open remainder, and **reversals**.
 - **Unmatched rows** with the reason each one stayed unmatched and the
   closest candidates it missed.
@@ -69,8 +69,9 @@ ts.to_excel(result, "review.xlsx")      # summary, links, review queue, every ro
 
 | | walkthrough | notebook |
 |---|---|---|
-| Bank statement vs ledger | [read](https://jasminguberinic.github.io/tallystick-docs/use-cases/bank-reconciliation/) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JasminGuberinic/tallystick-docs/blob/main/notebooks/bank_reconciliation.ipynb) |
-| Payments to invoices (split, combined) | [read](https://jasminguberinic.github.io/tallystick-docs/use-cases/invoice-payment-matching/) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JasminGuberinic/tallystick-docs/blob/main/notebooks/invoice_payments.ipynb) |
+| Same products across two catalogs | [read](https://jasminguberinic.github.io/tallystick-docs/use-cases/product-catalogs/) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JasminGuberinic/tallystick-docs/blob/main/notebooks/product_catalogs.ipynb) |
+| Readings from two sensors or logs | [read](https://jasminguberinic.github.io/tallystick-docs/use-cases/time-series-alignment/) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JasminGuberinic/tallystick-docs/blob/main/notebooks/sensor_alignment.ipynb) |
+| Parts that add up to a whole | [read](https://jasminguberinic.github.io/tallystick-docs/use-cases/parts-that-add-up/) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JasminGuberinic/tallystick-docs/blob/main/notebooks/parts_that_add_up.ipynb) |
 | Data migration check | [read](https://jasminguberinic.github.io/tallystick-docs/use-cases/data-migration-validation/) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JasminGuberinic/tallystick-docs/blob/main/notebooks/migration_check.ipynb) |
 | Compared with pandas merge, Splink, recordlinkage, datacompy | [read](https://jasminguberinic.github.io/tallystick-docs/use-cases/alternatives/) | |
 
@@ -80,12 +81,12 @@ Runnable scripts in [`examples/`](examples):
 
 | example | what it shows |
 |---|---|
-| [`ledger_bank_files.py`](examples/ledger_bank_files.py) | a messy bank workbook and a ledger CSV, read and reconciled |
-| [`open_items.py`](examples/open_items.py) | one transfer settling several invoices, split payments |
 | [`migration_check.py`](examples/migration_check.py) | did the migration lose or change anything? |
 | [`orders_shipments.py`](examples/orders_shipments.py) | order lines against partial shipments |
 | [`customers_two_systems.py`](examples/customers_two_systems.py) | the same customers in two systems |
 | [`events_records.py`](examples/events_records.py) | log events against records by time window |
+| [`ledger_bank_files.py`](examples/ledger_bank_files.py) | messy exports (title blocks, decimal commas) read as they come |
+| [`open_items.py`](examples/open_items.py) | rows on one side that add up to rows on the other |
 | [`recipe.yaml`](examples/recipe.yaml) | the same matching as a YAML recipe for the CLI |
 
 ## Issues and questions

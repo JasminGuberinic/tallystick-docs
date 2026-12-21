@@ -1,6 +1,6 @@
 # tallystick: full documentation
 
-> Explainable two-sided record matching for Python: reconcile two tables (bank vs ledger, invoices vs payments, source vs migrated table, orders vs shipments, CRM vs ERP) into 1:1 links, N-to-M groups whose amounts balance, partial matches and unmatched rows, each with a confidence and a reason. `pip install tallystick`; the engine alone without pandas is `pip install notchwork`. Free to use for any purpose, closed source.
+> Explainable matching for any two sets of records in Python (products in two catalogs, readings from two sensors, a table and its migrated copy, records in two systems): 1:1 links, N-to-M groups whose totals agree, partial matches and unmatched rows, each with a confidence and a reason. `pip install tallystick`; the engine alone without pandas is `pip install notchwork`. Free to use for any purpose, closed source.
 
 
 
@@ -8,15 +8,13 @@
 
 # tallystick
 
-**A result you can sign off: every row accounted for exactly once, totals
-that bridge to the cent, and the uncertain links concentrated in a review
-queue with reasons.**
+**Explainable matching for any two sets of records: what corresponds to
+what, why, how sure it is, and what is left over.**
 
-You have two tables that describe the same things from two points of view: a
-customer list in two systems, a table and its migrated copy, order lines and
-the shipments that deliver them, log events and the records they belong to,
-open items and the transfers that settle them. tallystick is like a join that
-adds up and explains itself: it tells you, row by row, what corresponds to
+You have two tables that describe the same things from two points of view:
+products in two catalogs, readings from two sensors, a table and its migrated
+copy, records in two systems, parts and the whole they add up to. tallystick
+is like a join that tolerates differences and explains itself: it tells you, row by row, what corresponds to
 what, why, how sure it is, and what is left over.
 
 - **1:1 links**, **groups** (several rows on one or both sides whose totals
@@ -34,7 +32,7 @@ what, why, how sure it is, and what is left over.
 |---|---|
 | install it and see a first result | [Getting started](getting-started.md) |
 | understand the building blocks | [Fields](concepts/fields.md), [Measure](concepts/measure.md), [Plans and stages](concepts/plans.md), [Links and review](concepts/links.md) |
-| solve a problem like yours | the guides: [customers](guides/customers.md), [migration](guides/migration.md), [orders and shipments](guides/orders-shipments.md), [events and records](guides/events-records.md), [ledger and bank files](guides/ledger-bank.md) |
+| solve a problem like yours | the guides: [customers](guides/customers.md), [migration](guides/migration.md), [orders and shipments](guides/orders-shipments.md), [events and records](guides/events-records.md), [messy files](guides/ledger-bank.md) |
 | understand a result | [Why didn't this row match?](guides/why-no-match.md), [Tuning a plan](guides/tuning.md) |
 | look up an option | the reference: [recipes](reference/recipe.md), [command line](reference/cli.md), [reading files](reference/io.md), [results](reference/result.md), [API](reference/spec.md) |
 | fix a problem | [Troubleshooting](troubleshooting.md), [FAQ](faq.md) |
@@ -300,22 +298,21 @@ See [Results and exports](reference/result.md) for every member and export.
 - The guides walk through complete problems: [customers across two
   systems](guides/customers.md), [a migrated table](guides/migration.md),
   [orders and partial shipments](guides/orders-shipments.md), [events and
-  records](guides/events-records.md), [ledger vs bank statement from
+  records](guides/events-records.md), [reading messy
   files](guides/ledger-bank.md).
 - From the shell: `tallystick match left.xlsx right.csv`, see
   [Command line](reference/cli.md).
 
 
 
-<!-- source: https://jasminguberinic.github.io/tallystick-docs/use-cases/bank-reconciliation/ -->
+<!-- source: https://jasminguberinic.github.io/tallystick-docs/use-cases/product-catalogs/ -->
 
-# Bank reconciliation in Python: match a bank statement to the ledger
+# Match the same products across two catalogs
 
-Reconciling a bank statement against a ledger by hand, or with `pandas.merge`,
-breaks on the cases that matter: references written differently on each side,
-one transfer that pays several invoices, a payment split in two, a bank fee
-nobody booked. tallystick matches the two tables and gives every link and
-every leftover row a **reason**.
+Two shops, suppliers or systems list the same products under different
+names: other word order, other units, other capitalisation, slightly
+different prices. tallystick pairs them one to one, explains each pair, and
+flags the pairs it is unsure about instead of guessing.
 
 ```bash
 pip install tallystick
@@ -325,108 +322,156 @@ pip install tallystick
 import pandas as pd
 import tallystick as ts
 
-ledger = pd.DataFrame({
-    "reference": ["INV-2025-0041", "INV-2025-0042", "INV-2025-0043", "INV-2025-0044", "INV-2025-0045"],
-    "amount": [120.00, 980.50, 300.00, 45.90, 1200.00],
-    "date": pd.to_datetime(["2025-01-03", "2025-01-05", "2025-01-06", "2025-01-06", "2025-01-08"]),
+shop_a = pd.DataFrame({
+    "name": ["Acme Steel Water Bottle 750 ml", "Nordic Wool Socks, size 42", "Trail Headlamp 300 lm", "Ceramic Mug Blue"],
+    "brand": ["Acme", "Nordic", "Lumo", "Casa"],
+    "price": [24.90, 12.50, 39.00, 8.00],
 })
-bank = pd.DataFrame({
-    "reference": ["INV-2025-0041", "inv 2025/42", "2025-0043 and 2025-0044", "INV-2025-0045 part 1", "card fee"],
-    "amount": [120.00, 980.50, 345.90, 700.00, 4.50],
-    "date": pd.to_datetime(["2025-01-04", "2025-01-09", "2025-01-10", "2025-01-11", "2025-01-12"]),
+shop_b = pd.DataFrame({
+    "title": ["ACME water bottle steel 0.75l", "Headlamp Trail 300lm", "Wool socks Nordic 42", "Glass Mug Green"],
+    "maker": ["acme", "LUMO", "nordic", "Casa"],
+    "price": [25.50, 37.90, 12.50, 7.50],
+})
+
+spec = ts.Spec([
+    ts.Text(name="product", left="name", right="title", min_score=60),
+    ts.Category(name="maker", left="brand", right="maker", required=True),
+    ts.Number("price", relative=0.10),
+])
+result = ts.Plan(spec).assign().run(shop_a, shop_b)
+
+for link in result.links:
+    print(link.left, "->", link.right, link.confidence, "|", link.reason)
+print(result.unmatched_left[["name", "unmatched_reason"]])
+```
+
+```
+(0,) -> (0,) high | best overall pairing (cost 35.7 < unmatched_cost 150; 3 of 3 compared fields agree)
+(3,) -> (3,) low | best overall pairing (cost 142.1 < unmatched_cost 150; 2 of 3 compared fields agree)
+(1,) -> (2,) high | best overall pairing (cost 27.8 < unmatched_cost 150; 3 of 3 compared fields agree)
+(2,) -> (1,) high | best overall pairing (cost 41.5 < unmatched_cost 150; 3 of 3 compared fields agree)
+```
+
+- `assign` pairs the two lists **globally**: each product is used at most once,
+  and the pairing is the best for the whole list, not first come, first served.
+- The maker must agree (`required=True`); the name is compared as words in any
+  order; prices may differ by up to 10 %.
+- *Ceramic Mug Blue* and *Glass Mug Green* share maker and price but not the
+  name: the pair is made with **low** confidence and lands in
+  `result.review`, so a person decides.
+
+`link.evidence` holds the score of every field; `result.explain(link.id)`
+tells the whole story of one pair.
+
+
+
+<!-- source: https://jasminguberinic.github.io/tallystick-docs/use-cases/time-series-alignment/ -->
+
+# Align readings from two sensors or two logs
+
+Two devices, services or logs record the same events with clocks that drift
+by a few seconds and values that differ slightly. tallystick pairs each
+reading with its counterpart inside a time window and a value tolerance, and
+says why the rest stayed unpaired.
+
+```bash
+pip install tallystick
+```
+
+```python
+import pandas as pd
+import tallystick as ts
+
+sensor_a = pd.DataFrame({
+    "at": pd.to_datetime(["2025-06-01 10:00:00", "2025-06-01 10:00:10", "2025-06-01 10:00:20", "2025-06-01 10:00:30"]),
+    "temp": [21.4, 21.6, 21.9, 22.3],
+})
+sensor_b = pd.DataFrame({
+    "at": pd.to_datetime(["2025-06-01 10:00:02", "2025-06-01 10:00:11", "2025-06-01 10:00:23", "2025-06-01 10:00:45"]),
+    "temp": [21.5, 21.6, 23.8, 22.4],
+})
+
+spec = ts.Spec([
+    ts.Time("at", window="5s", required=True),
+    ts.Number("temp", tolerance=0.3, required=True),
+])
+result = ts.Plan(spec).assign().run(sensor_a, sensor_b)
+
+for link in result.links:
+    print(link.left, "->", link.right, "|", link.reason)
+print(result.near_misses("left", k=1)[["row", "candidate", "blocked_by"]])
+```
+
+```
+(0,) -> (0,) | best overall pairing (cost 1.0 < unmatched_cost 150; 2 of 2 compared fields agree)
+(1,) -> (1,) | best overall pairing (cost 0.0 < unmatched_cost 150; 2 of 2 compared fields agree)
+   row  candidate          blocked_by
+0    2          1   at 9s > window 5s
+1    3          3  at 15s > window 5s
+```
+
+- A reading pairs only with one at most 5 seconds away whose temperature is
+  within 0.3.
+- The reading at 10:00:20 has a neighbour 3 seconds away, but its value is
+  1.9 degrees off, so it is not forced onto it; `near_misses` names the
+  closest candidate and the limit that blocked it.
+
+For log lines whose identifier is buried in free text, see
+[Events vs records by time window](../guides/events-records.md).
+
+
+
+<!-- source: https://jasminguberinic.github.io/tallystick-docs/use-cases/parts-that-add-up/ -->
+
+# Parts that add up: one record against several
+
+One record on one side often corresponds to several on the other: a batch
+split into samples, a job split into tasks, a file split into chunks, a
+budget spent in parts. tallystick links them as a **group** when the parts
+add up to the whole, and says so when they do not.
+
+```bash
+pip install tallystick
+```
+
+```python
+import pandas as pd
+import tallystick as ts
+
+batches = pd.DataFrame({
+    "batch": ["B-101", "B-102", "B-103"],
+    "volume_ml": [300.0, 150.0, 500.0],
+})
+samples = pd.DataFrame({
+    "label": ["B-101/1", "B-101/2", "B-102", "B-103/1", "B-103/2", "B-103/3"],
+    "volume_ml": [100.0, 200.0, 150.0, 200.0, 200.0, 50.0],
 })
 
 spec = ts.Spec(
-    [ts.Key("reference", also=[ts.digits_only(min_len=4)]), ts.Date("date", window=10)],
-    measure=ts.Measure("amount", tolerance=0.01),
+    [ts.Key(name="batch", left="batch", right="label", extract=r"B-\d+")],
+    measure=ts.Measure("volume_ml", tolerance=0.5),
 )
-result = ts.Plan.default(spec).run(ledger, bank)
+result = ts.Plan.default(spec).run(batches, samples)
 
 for link in result.links:
     print(link.kind, link.left, "->", link.right, "|", link.reason)
-print(result.unmatched_right[["reference", "amount", "unmatched_reason"]])
+print(result.unmatched_left["unmatched_reason"].tolist())
 ```
 
 ```
-one_to_one (0,) -> (0,) | identical reference and agreeing measure
-one_to_one (1,) -> (1,) | reference similarity 90 >= 90 (token_sort) and agreeing measure
-group (2, 3) -> (2,) | all related rows balance (shared reference parts: 2025-43, 2025-44, 20250043); totals 345.90 vs 345.90
+one_to_one (1,) -> (2,) | identical batch and agreeing measure
+group (0,) -> (0, 1) | all related rows balance (shared reference parts: b101); totals 300.00 vs 300.00
+['groups: related rows found (1 left / 3 right, shared parts b103) but totals differ by 50.00']
 ```
 
-What happened:
+- The **measure** (`volume_ml`) is the quantity that must add up, here within
+  0.5 ml.
+- `B-101` is split into two samples of 100 and 200 ml: a balanced group.
+- `B-103` has three samples, but they hold 450 ml, not 500: no link is made,
+  and the reason says exactly how far apart the totals are.
 
-- `INV-2025-0042` and `inv 2025/42` are linked: the reference is read as the same one.
-- One transfer of 345.90 settles **two** invoices (300.00 + 45.90): a balanced group.
-- The partial payment of 700.00 against a 1,200.00 invoice and the card fee stay
-  **unmatched**, each with the reason, instead of being forced onto something.
-
-Totals bridge to the cent with `result.summary()`, and `ts.to_excel(result, "review.xlsx")`
-writes a workbook with the links, the review queue and every row.
-
-**Bank exports are messy files?** `ts.io` reads workbooks with title blocks,
-separate debit/credit columns, decimal commas and totals lines; see
-[Ledger vs bank statement from files](../guides/ledger-bank.md).
-
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JasminGuberinic/tallystick-docs/blob/main/notebooks/bank_reconciliation.ipynb)
-
-
-
-<!-- source: https://jasminguberinic.github.io/tallystick-docs/use-cases/invoice-payment-matching/ -->
-
-# Match payments to invoices in Python (split and combined payments)
-
-Customers pay several invoices with one transfer, pay one invoice in parts,
-and write the invoice number however they like. tallystick links payments to
-invoices so that the **amounts balance**, and says how sure each link is.
-
-```bash
-pip install tallystick
-```
-
-```python
-import pandas as pd
-import tallystick as ts
-
-invoices = pd.DataFrame({
-    "invoice": ["INV-101", "INV-102", "INV-103", "INV-104"],
-    "customer": ["Northwind", "Northwind", "Blue Harbour", "Alpine Garden"],
-    "amount": [400.00, 250.00, 1200.00, 89.99],
-    "date": pd.to_datetime(["2025-02-01", "2025-02-03", "2025-02-04", "2025-02-06"]),
-})
-payments = pd.DataFrame({
-    "memo": ["Northwind INV-101 INV-102", "Blue Harbour INV-103 part 1", "Blue Harbour INV-103 part 2", "Alpine"],
-    "amount": [650.00, 700.00, 500.00, 89.99],
-    "date": pd.to_datetime(["2025-02-10", "2025-02-12", "2025-02-20", "2025-02-07"]),
-})
-
-spec = ts.Spec(
-    [ts.Key("invoice", right="memo", also=[ts.digits_only(min_len=3)]), ts.Date("date", window=30, direction="forward")],
-    measure=ts.Measure("amount", tolerance=0.01),
-)
-result = ts.Plan.default(spec).run(invoices, payments)
-
-for link in result.links:
-    print(link.kind, link.left, "->", link.right, link.confidence, "|", link.reason)
-print(len(result.unmatched_left), "invoices open,", len(result.unmatched_right), "payments unexplained")
-```
-
-```
-group (0, 1) -> (0,) high | all related rows balance (shared reference parts: inv101, inv102); totals 650.00 vs 650.00
-group (2,) -> (1, 2) high | all related rows balance (shared reference parts: inv103); totals 1200.00 vs 1200.00
-one_to_one (3,) -> (3,) low | measure unique among open rows on both sides; other fields differ
-0 invoices open, 0 payments unexplained
-```
-
-- One payment of 650.00 covers `INV-101` and `INV-102` (**N-to-1**).
-- `INV-103` is paid in two parts, 700.00 + 500.00 (**1-to-N**).
-- The payment with the memo `Alpine` has no invoice number: it is linked on the
-  amount alone and marked **low** confidence, so it lands in the review queue
-  (`result.review`) instead of passing as certain.
-
-Partly paid invoices with the open remainder: see `Plan.partial` in
-[Plans and stages](../concepts/plans.md).
-
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JasminGuberinic/tallystick-docs/blob/main/notebooks/invoice_payments.ipynb)
+Groups can also be several-to-several; a row only partly covered, with the
+open remainder, is a `partial` link. See [Plans and stages](../concepts/plans.md).
 
 
 
@@ -500,7 +545,7 @@ where another tool is the better choice.
 | link people or companies across large datasets with no shared id, probabilistically | [Splink](https://github.com/moj-analytical-services/splink) |
 | build your own record-linkage pipeline from indexing, comparisons and a classifier | [Python Record Linkage Toolkit](https://github.com/J535D165/recordlinkage) |
 | diff two DataFrames that share a key, open source | [datacompy](https://github.com/capitalone/datacompy) |
-| reconcile two tables where amounts must add up (N-to-M groups, partial payments, reversals), with a reason for every link and leftover | **tallystick** |
+| pair two lists with tolerances (fuzzy text, numeric and time windows), one-to-one or N-to-M by sums, with a reason for every link and leftover | **tallystick** |
 | diff a table and its migrated copy where formats changed on purpose | **tallystick** (`ts.compare`) |
 
 ## What tallystick does differently
@@ -3418,7 +3463,7 @@ print(result.unmatched_left["request"].tolist(), "timed out")
 
 <!-- source: https://jasminguberinic.github.io/tallystick-docs/guides/ledger-bank/ -->
 
-# Ledger vs bank statement from messy files
+# Reading messy files
 
 This is the finance example: the same idea as every other guide, with
 accounting data.

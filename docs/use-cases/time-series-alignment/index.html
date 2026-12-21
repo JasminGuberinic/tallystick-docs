@@ -6,17 +6,17 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Explainable two-sided record matching.">
+        <meta name="description" content="Explainable matching for any two sets of records.">
       
       
       
-        <link rel="canonical" href="https://jasminguberinic.github.io/tallystick-docs/use-cases/invoice-payment-matching/">
+        <link rel="canonical" href="https://jasminguberinic.github.io/tallystick-docs/use-cases/time-series-alignment/">
       
       
-        <link rel="prev" href="../bank-reconciliation/">
+        <link rel="prev" href="../product-catalogs/">
       
       
-        <link rel="next" href="../data-migration-validation/">
+        <link rel="next" href="../parts-that-add-up/">
       
       
         
@@ -27,7 +27,7 @@
     
     
       
-        <title>Payments to invoices - tallystick</title>
+        <title>Readings from two sensors or logs - tallystick</title>
       
     
     
@@ -70,7 +70,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#match-payments-to-invoices-in-python-split-and-combined-payments" class="md-skip">
+        <a href="#align-readings-from-two-sensors-or-two-logs" class="md-skip">
           Skip to content
         </a>
       
@@ -106,7 +106,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Payments to invoices
+              Readings from two sensors or logs
             
           </span>
         </div>
@@ -334,14 +334,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../bank-reconciliation/" class="md-nav__link">
+      <a href="../product-catalogs/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Bank reconciliation
+    Products across two catalogs
   
 
     
@@ -378,7 +378,7 @@
   <span class="md-ellipsis">
     
   
-    Payments to invoices
+    Readings from two sensors or logs
   
 
     
@@ -388,6 +388,34 @@
 
       </a>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../parts-that-add-up/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parts that add up
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -889,7 +917,7 @@
   <span class="md-ellipsis">
     
   
-    Ledger vs bank statement from files
+    Reading messy files
   
 
     
@@ -1480,52 +1508,50 @@
   
 
 
-<h1 id="match-payments-to-invoices-in-python-split-and-combined-payments">Match payments to invoices in Python (split and combined payments)<a class="headerlink" href="#match-payments-to-invoices-in-python-split-and-combined-payments" title="Permanent link">&para;</a></h1>
-<p>Customers pay several invoices with one transfer, pay one invoice in parts,
-and write the invoice number however they like. tallystick links payments to
-invoices so that the <strong>amounts balance</strong>, and says how sure each link is.</p>
+<h1 id="align-readings-from-two-sensors-or-two-logs">Align readings from two sensors or two logs<a class="headerlink" href="#align-readings-from-two-sensors-or-two-logs" title="Permanent link">&para;</a></h1>
+<p>Two devices, services or logs record the same events with clocks that drift
+by a few seconds and values that differ slightly. tallystick pairs each
+reading with its counterpart inside a time window and a value tolerance, and
+says why the rest stayed unpaired.</p>
 <div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>tallystick
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">tallystick</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ts</span>
 
-<span class="n">invoices</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
-    <span class="s2">"invoice"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"INV-101"</span><span class="p">,</span> <span class="s2">"INV-102"</span><span class="p">,</span> <span class="s2">"INV-103"</span><span class="p">,</span> <span class="s2">"INV-104"</span><span class="p">],</span>
-    <span class="s2">"customer"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Northwind"</span><span class="p">,</span> <span class="s2">"Northwind"</span><span class="p">,</span> <span class="s2">"Blue Harbour"</span><span class="p">,</span> <span class="s2">"Alpine Garden"</span><span class="p">],</span>
-    <span class="s2">"amount"</span><span class="p">:</span> <span class="p">[</span><span class="mf">400.00</span><span class="p">,</span> <span class="mf">250.00</span><span class="p">,</span> <span class="mf">1200.00</span><span class="p">,</span> <span class="mf">89.99</span><span class="p">],</span>
-    <span class="s2">"date"</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">([</span><span class="s2">"2025-02-01"</span><span class="p">,</span> <span class="s2">"2025-02-03"</span><span class="p">,</span> <span class="s2">"2025-02-04"</span><span class="p">,</span> <span class="s2">"2025-02-06"</span><span class="p">]),</span>
+<span class="n">sensor_a</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">"at"</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">([</span><span class="s2">"2025-06-01 10:00:00"</span><span class="p">,</span> <span class="s2">"2025-06-01 10:00:10"</span><span class="p">,</span> <span class="s2">"2025-06-01 10:00:20"</span><span class="p">,</span> <span class="s2">"2025-06-01 10:00:30"</span><span class="p">]),</span>
+    <span class="s2">"temp"</span><span class="p">:</span> <span class="p">[</span><span class="mf">21.4</span><span class="p">,</span> <span class="mf">21.6</span><span class="p">,</span> <span class="mf">21.9</span><span class="p">,</span> <span class="mf">22.3</span><span class="p">],</span>
 <span class="p">})</span>
-<span class="n">payments</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
-    <span class="s2">"memo"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Northwind INV-101 INV-102"</span><span class="p">,</span> <span class="s2">"Blue Harbour INV-103 part 1"</span><span class="p">,</span> <span class="s2">"Blue Harbour INV-103 part 2"</span><span class="p">,</span> <span class="s2">"Alpine"</span><span class="p">],</span>
-    <span class="s2">"amount"</span><span class="p">:</span> <span class="p">[</span><span class="mf">650.00</span><span class="p">,</span> <span class="mf">700.00</span><span class="p">,</span> <span class="mf">500.00</span><span class="p">,</span> <span class="mf">89.99</span><span class="p">],</span>
-    <span class="s2">"date"</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">([</span><span class="s2">"2025-02-10"</span><span class="p">,</span> <span class="s2">"2025-02-12"</span><span class="p">,</span> <span class="s2">"2025-02-20"</span><span class="p">,</span> <span class="s2">"2025-02-07"</span><span class="p">]),</span>
+<span class="n">sensor_b</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">"at"</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">([</span><span class="s2">"2025-06-01 10:00:02"</span><span class="p">,</span> <span class="s2">"2025-06-01 10:00:11"</span><span class="p">,</span> <span class="s2">"2025-06-01 10:00:23"</span><span class="p">,</span> <span class="s2">"2025-06-01 10:00:45"</span><span class="p">]),</span>
+    <span class="s2">"temp"</span><span class="p">:</span> <span class="p">[</span><span class="mf">21.5</span><span class="p">,</span> <span class="mf">21.6</span><span class="p">,</span> <span class="mf">23.8</span><span class="p">,</span> <span class="mf">22.4</span><span class="p">],</span>
 <span class="p">})</span>
 
-<span class="n">spec</span> <span class="o">=</span> <span class="n">ts</span><span class="o">.</span><span class="n">Spec</span><span class="p">(</span>
-    <span class="p">[</span><span class="n">ts</span><span class="o">.</span><span class="n">Key</span><span class="p">(</span><span class="s2">"invoice"</span><span class="p">,</span> <span class="n">right</span><span class="o">=</span><span class="s2">"memo"</span><span class="p">,</span> <span class="n">also</span><span class="o">=</span><span class="p">[</span><span class="n">ts</span><span class="o">.</span><span class="n">digits_only</span><span class="p">(</span><span class="n">min_len</span><span class="o">=</span><span class="mi">3</span><span class="p">)]),</span> <span class="n">ts</span><span class="o">.</span><span class="n">Date</span><span class="p">(</span><span class="s2">"date"</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="s2">"forward"</span><span class="p">)],</span>
-    <span class="n">measure</span><span class="o">=</span><span class="n">ts</span><span class="o">.</span><span class="n">Measure</span><span class="p">(</span><span class="s2">"amount"</span><span class="p">,</span> <span class="n">tolerance</span><span class="o">=</span><span class="mf">0.01</span><span class="p">),</span>
-<span class="p">)</span>
-<span class="n">result</span> <span class="o">=</span> <span class="n">ts</span><span class="o">.</span><span class="n">Plan</span><span class="o">.</span><span class="n">default</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">invoices</span><span class="p">,</span> <span class="n">payments</span><span class="p">)</span>
+<span class="n">spec</span> <span class="o">=</span> <span class="n">ts</span><span class="o">.</span><span class="n">Spec</span><span class="p">([</span>
+    <span class="n">ts</span><span class="o">.</span><span class="n">Time</span><span class="p">(</span><span class="s2">"at"</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="s2">"5s"</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+    <span class="n">ts</span><span class="o">.</span><span class="n">Number</span><span class="p">(</span><span class="s2">"temp"</span><span class="p">,</span> <span class="n">tolerance</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+<span class="p">])</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">ts</span><span class="o">.</span><span class="n">Plan</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span><span class="o">.</span><span class="n">assign</span><span class="p">()</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">sensor_a</span><span class="p">,</span> <span class="n">sensor_b</span><span class="p">)</span>
 
 <span class="k">for</span> <span class="n">link</span> <span class="ow">in</span> <span class="n">result</span><span class="o">.</span><span class="n">links</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">link</span><span class="o">.</span><span class="n">kind</span><span class="p">,</span> <span class="n">link</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">link</span><span class="o">.</span><span class="n">right</span><span class="p">,</span> <span class="n">link</span><span class="o">.</span><span class="n">confidence</span><span class="p">,</span> <span class="s2">"|"</span><span class="p">,</span> <span class="n">link</span><span class="o">.</span><span class="n">reason</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">unmatched_left</span><span class="p">),</span> <span class="s2">"invoices open,"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">unmatched_right</span><span class="p">),</span> <span class="s2">"payments unexplained"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">link</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">link</span><span class="o">.</span><span class="n">right</span><span class="p">,</span> <span class="s2">"|"</span><span class="p">,</span> <span class="n">link</span><span class="o">.</span><span class="n">reason</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">near_misses</span><span class="p">(</span><span class="s2">"left"</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">1</span><span class="p">)[[</span><span class="s2">"row"</span><span class="p">,</span> <span class="s2">"candidate"</span><span class="p">,</span> <span class="s2">"blocked_by"</span><span class="p">]])</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>group (0, 1) -&gt; (0,) high | all related rows balance (shared reference parts: inv101, inv102); totals 650.00 vs 650.00
-group (2,) -&gt; (1, 2) high | all related rows balance (shared reference parts: inv103); totals 1200.00 vs 1200.00
-one_to_one (3,) -&gt; (3,) low | measure unique among open rows on both sides; other fields differ
-0 invoices open, 0 payments unexplained
+<div class="highlight"><pre><span></span><code>(0,) -&gt; (0,) | best overall pairing (cost 1.0 &lt; unmatched_cost 150; 2 of 2 compared fields agree)
+(1,) -&gt; (1,) | best overall pairing (cost 0.0 &lt; unmatched_cost 150; 2 of 2 compared fields agree)
+   row  candidate          blocked_by
+0    2          1   at 9s &gt; window 5s
+1    3          3  at 15s &gt; window 5s
 </code></pre></div>
 <ul>
-<li>One payment of 650.00 covers <code>INV-101</code> and <code>INV-102</code> (<strong>N-to-1</strong>).</li>
-<li><code>INV-103</code> is paid in two parts, 700.00 + 500.00 (<strong>1-to-N</strong>).</li>
-<li>The payment with the memo <code>Alpine</code> has no invoice number: it is linked on the
-  amount alone and marked <strong>low</strong> confidence, so it lands in the review queue
-  (<code>result.review</code>) instead of passing as certain.</li>
+<li>A reading pairs only with one at most 5 seconds away whose temperature is
+  within 0.3.</li>
+<li>The reading at 10:00:20 has a neighbour 3 seconds away, but its value is
+  1.9 degrees off, so it is not forced onto it; <code>near_misses</code> names the
+  closest candidate and the limit that blocked it.</li>
 </ul>
-<p>Partly paid invoices with the open remainder: see <code>Plan.partial</code> in
-<a href="../../concepts/plans/">Plans and stages</a>.</p>
-<p><a href="https://colab.research.google.com/github/JasminGuberinic/tallystick-docs/blob/main/notebooks/invoice_payments.ipynb"><img alt="Open in Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a></p>
+<p>For log lines whose identifier is buried in free text, see
+<a href="../../guides/events-records/">Events vs records by time window</a>.</p>
 
 
 
