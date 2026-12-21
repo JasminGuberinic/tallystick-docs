@@ -3465,8 +3465,8 @@ print(result.unmatched_left["request"].tolist(), "timed out")
 
 # Reading messy files
 
-This is the finance example: the same idea as every other guide, with
-accounting data.
+Files rarely arrive clean. This guide reads two exports as they come and then
+matches them; the example data happens to be a ledger and a bank statement.
 
 **The problem.** Two exports arrive as files. The bank statement is a
 workbook with a title block above the header, separate debit and credit
