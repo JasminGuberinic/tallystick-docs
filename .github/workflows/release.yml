@@ -1,0 +1,140 @@
+# Compiled release wheels for notchwork and tallystick.
+#
+# The library source lives in a private repository; this public repository
+# only runs the build (public repositories get free Actions minutes). Each job
+# checks the private source out with a read-only deploy key
+# (secret TALLYSTICK_DEPLOY_KEY). Nothing but compiled wheels leaves a job:
+# no source is uploaded, and test output is kept to test names.
+#
+# Runs only by hand (Actions -> release -> Run workflow), only by people with
+# write access. It uploads to PyPI only when "publish" is ticked, from main,
+# through the environments "pypi" (notchwork) and "pypi-tallystick".
+
+name: release
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Upload the wheels to PyPI after all checks pass"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  wheels:
+    name: ${{ matrix.package }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest, macos-15-intel, windows-latest]
+        package: [notchwork, tallystick]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: JasminGuberinic/tallystick
+          ssh-key: ${{ secrets.TALLYSTICK_DEPLOY_KEY }}
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - name: Prepare the compiled release project
+        run: python release/prepare.py ${{ matrix.package }} build/release/${{ matrix.package }}
+      - name: Build wheels
+        uses: pypa/cibuildwheel@9c4c401dc4f05c17d0d2f64ca4a63304f976415c # v2.23.4
+        with:
+          package-dir: build/release/${{ matrix.package }}
+          output-dir: wheelhouse
+        env:
+          CIBW_BUILD: "cp311-* cp312-* cp313-*"
+          CIBW_SKIP: "*-win32 *-manylinux_i686 *-musllinux_*"
+          CIBW_ARCHS_MACOS: native
+      - name: Refuse wheels that expose source
+        run: python release/check_wheel.py wheelhouse/*.whl
+        shell: bash
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: wheels-${{ matrix.package }}-${{ matrix.os }}
+          path: wheelhouse/*.whl
+          retention-days: 3
+
+  test:
+    name: full test suite on the compiled wheels (${{ matrix.os }}, ${{ matrix.python }})
+    needs: wheels
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: JasminGuberinic/tallystick
+          ssh-key: ${{ secrets.TALLYSTICK_DEPLOY_KEY }}
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: wheels-*
+          merge-multiple: true
+          path: wheelhouse
+      - name: Install the compiled wheels (never the source tree)
+        shell: bash
+        run: |
+          python -m pip install --upgrade pip
+          # our two packages only from the built wheels; their dependencies from PyPI
+          python -m pip install --no-index --no-deps --find-links wheelhouse notchwork tallystick
+          python -m pip install "tallystick[polars,pdf,xls]" --find-links wheelhouse pytest hypothesis
+          python -c "import notchwork, tallystick, sys; print(notchwork.__file__); sys.exit(0 if all('site-packages' in m.__file__ for m in (notchwork, tallystick)) else 'source tree imported')"
+      - name: Run the tests against the installed wheels
+        shell: bash
+        run: python -m pytest -q -p no:cacheprovider --tb=no -rf --ignore=tests/core/test_layering.py -k "not sdist and not dependency_floors"
+
+  # One job per package: PyPI ties a trusted publisher to (repository,
+  # workflow, environment), so each project needs its own environment.
+  # notchwork goes first because tallystick depends on it.
+  publish-notchwork:
+    name: upload notchwork to PyPI
+    if: ${{ inputs.publish && github.ref == 'refs/heads/main' }}
+    needs: [wheels, test]
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write  # PyPI trusted publishing: no token stored in the repository
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: wheels-notchwork-*
+          merge-multiple: true
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          packages-dir: dist
+
+  publish-tallystick:
+    name: upload tallystick to PyPI
+    if: ${{ inputs.publish && github.ref == 'refs/heads/main' }}
+    needs: [publish-notchwork]
+    runs-on: ubuntu-latest
+    environment: pypi-tallystick
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: wheels-tallystick-*
+          merge-multiple: true
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          packages-dir: dist
