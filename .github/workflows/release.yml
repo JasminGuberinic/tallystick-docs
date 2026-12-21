@@ -139,6 +139,10 @@ jobs:
           gh api "repos/$REPO/actions/runs/$FROM_RUN" --jq '[.path, .head_branch, .event] | @tsv' > run.tsv
           [ "$(cat run.tsv)" = "$(printf '.github/workflows/release.yml\tmain\tworkflow_dispatch')" ] \
             || { echo "run $FROM_RUN is not a release run on main"; cat run.tsv; exit 1; }
+          head=$(gh api "repos/$REPO/actions/runs/$FROM_RUN" --jq '.head_repository.full_name + " " + .head_sha')
+          [ "${head%% *}" = "$REPO" ] || { echo "run $FROM_RUN comes from another repository"; exit 1; }
+          state=$(gh api "repos/$REPO/compare/${head##* }...refs/heads/main" --jq .status)
+          case "$state" in identical|ahead) ;; *) echo "run $FROM_RUN built a commit not on main ($state)"; exit 1;; esac
           bad=$(gh api "repos/$REPO/actions/runs/$FROM_RUN/jobs?per_page=100" \
             --jq '[.jobs[] | select(.name | test("^(notchwork|tallystick) on ")) | select(.conclusion != "success")] | length')
           [ "$bad" = 0 ] || { echo "a wheel build of run $FROM_RUN did not succeed"; exit 1; }
