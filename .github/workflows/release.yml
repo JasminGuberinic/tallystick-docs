@@ -56,6 +56,7 @@ jobs:
           CIBW_BUILD: "cp311-* cp312-* cp313-*"
           CIBW_SKIP: "*-win32 *-manylinux_i686 *-musllinux_*"
           CIBW_ARCHS_MACOS: native
+          CIBW_BUILD_VERBOSITY: "-1"  # public logs: no compiler output
       - name: Refuse wheels that expose source
         run: python release/check_wheel.py wheelhouse/*.whl
         shell: bash
@@ -98,7 +99,15 @@ jobs:
           python -c "import notchwork, tallystick, sys; print(notchwork.__file__); sys.exit(0 if all('site-packages' in m.__file__ for m in (notchwork, tallystick)) else 'source tree imported')"
       - name: Run the tests against the installed wheels
         shell: bash
-        run: python -m pytest -q -p no:cacheprovider --tb=no -rf --ignore=tests/core/test_layering.py -k "not sdist and not dependency_floors"
+        # Full output stays on the runner (public logs): only the names of failed
+        # tests and the summary line are printed.
+        run: |
+          status=0
+          python -m pytest -q -p no:cacheprovider --tb=no -rf --ignore=tests/core/test_layering.py \
+            -k "not sdist and not dependency_floors" > test.log 2>&1 || status=$?
+          grep '^FAILED' test.log | cut -d' ' -f2 || true
+          tail -n 1 test.log
+          exit $status
 
   # One job per package: PyPI ties a trusted publisher to (repository,
   # workflow, environment), so each project needs its own environment.
