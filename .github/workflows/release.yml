@@ -128,6 +128,20 @@ jobs:
     permissions:
       id-token: write  # PyPI trusted publishing: no token stored in the repository
     steps:
+      - name: Check the earlier run (from_run) built these wheels here, on main
+        if: ${{ inputs.from_run != '' }}
+        env:
+          FROM_RUN: ${{ inputs.from_run }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          [[ "$FROM_RUN" =~ ^[0-9]+$ ]] || { echo "from_run must be a run id"; exit 1; }
+          gh api "repos/$REPO/actions/runs/$FROM_RUN" --jq '[.path, .head_branch, .event] | @tsv' > run.tsv
+          [ "$(cat run.tsv)" = "$(printf '.github/workflows/release.yml\tmain\tworkflow_dispatch')" ] \
+            || { echo "run $FROM_RUN is not a release run on main"; cat run.tsv; exit 1; }
+          bad=$(gh api "repos/$REPO/actions/runs/$FROM_RUN/jobs?per_page=100" \
+            --jq '[.jobs[] | select(.name | test("^(notchwork|tallystick) on ")) | select(.conclusion != "success")] | length')
+          [ "$bad" = 0 ] || { echo "a wheel build of run $FROM_RUN did not succeed"; exit 1; }
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           pattern: wheels-notchwork-*
